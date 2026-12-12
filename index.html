@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regulament</title>
+<meta name="description" content="Regulamentul serverului românesc de Roblox Roleplay – ediția de Crăciun.">
+<meta name="theme-color" content="#0a1730">
+<!--
+  UPLOAD PE GITHUB (GitHub Pages)
+  Încarcă în ACELAȘI folder, la rădăcina repository-ului, următoarele fișiere:
+    index.html   (acest fișier)
+    logo.gif     (logo animat; folosit în header și în hero)
+    logo.png     (opțional: imagine statică de rezervă + favicon + pentru „mișcare redusă")
+  Repository -> Add file -> Upload files -> trage fișierele -> Commit changes.
+  Apoi Settings -> Pages -> Deploy from a branch -> main / (root).
+  Fișierele logo.gif / logo.png NU sunt incluse aici. Dacă lipsesc, site-ul afișează numele serverului.
+
+  RADIO: ID-urile YouTube se completează în array-ul PLAYLIST (al treilea element al fiecărei piese).
+  REGULI: se modifică direct în array-ul REGULI. Linkul Discord: constanta DISCORD_URL.
+-->
+<link rel="icon" href="./logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Karla:wght@400;500;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0a1730; --night2:#102449; --night3:#16305e;
+  --gold:#e3b04b; --gold-d:#8a5c0b; --red:#c0262f; --red-d:#9a1c25;
+  --pine:#1f5a45; --pine-d:#143d30; --pine-l:#3f8a62; --ice:#bfe6f5;
+  --cream:#f5edd9; --paper:#f2e9d3; --ink:#1c2233; --ink2:#4a5164;
+  --serif:"Cormorant Garamond","Cormorant",Garamond,"Times New Roman",serif;
+  --sans:Karla,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --hand:Caveat,"Segoe Script","Bradley Hand","Comic Sans MS",cursive;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--cream);font-family:var(--sans);font-size:17px;line-height:1.6;min-height:100vh;position:relative}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;opacity:.07;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.paper :focus-visible{outline-color:var(--red-d)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hand{font-family:var(--hand);font-weight:600}
+svg{display:block}
+
+/* ---------- fundal: nori, brazi, ninsoare ---------- */
+#sky{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+.cloud{position:absolute;left:-480px;fill:var(--ice);opacity:.15;animation:drift linear infinite;will-change:transform}
+.cloud.c1{top:5%;width:300px;animation-duration:210s;animation-delay:-60s;opacity:.13}
+.cloud.c2{top:15%;width:200px;animation-duration:160s;animation-delay:-130s;opacity:.17}
+.cloud.c3{top:27%;width:380px;animation-duration:260s;animation-delay:-20s;opacity:.11}
+.cloud.c4{top:40%;width:240px;animation-duration:190s;animation-delay:-150s;opacity:.12}
+.cloud.c5{top:9%;width:340px;animation-duration:240s;animation-delay:-200s;opacity:.12}
+.cloud.c6{top:33%;width:180px;animation-duration:140s;animation-delay:-90s;opacity:.16}
+@keyframes drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(calc(100vw + 960px),0,0)}}
+#firs{position:fixed;left:0;right:0;bottom:0;height:220px;z-index:0;pointer-events:none;opacity:.55}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+body.is-hidden *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){
+  .cloud{animation:none;left:var(--x,10%)}
+  html{scroll-behavior:auto}
+  #snow{display:none}
+}
+
+.page{position:relative;z-index:1}
+
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:50;background:rgba(10,23,48,.96);border-bottom:1px solid rgba(227,176,75,.35)}
+.top-in{max-width:1240px;margin:0 auto;height:56px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;text-decoration:none}
+.logo-box{position:relative;display:grid;place-items:center;overflow:hidden;background:var(--night3)}
+.logo-box img{width:100%;height:100%;object-fit:cover;display:block}
+.logo-box .fb{display:none;font-family:var(--serif);font-weight:700;color:var(--gold);text-align:center;line-height:1.05;padding:6px}
+.logo-box.no-img img{display:none}
+.logo-box.no-img .fb{display:block}
+.logo-sm{width:34px;height:34px;border:1.5px solid var(--gold);border-radius:4px;flex:none}
+.logo-sm .fb{font-size:.6rem;padding:2px}
+.brand-name{font-family:var(--serif);font-weight:700;font-size:1.25rem;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-r{display:flex;align-items:center;gap:12px;flex:none}
+.members{display:flex;align-items:center;gap:6px;font-size:.86rem;color:var(--ice);line-height:1.15;text-align:right}
+.members svg{flex:none}
+.btn-discord{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;background:var(--gold);color:#1a1405;font-weight:700;font-size:.9rem;text-decoration:none;border-radius:4px;border:0}
+.btn-discord:hover{background:#f0c264}
+@media (max-width:520px){
+  .brand-name{font-size:1.02rem}
+  .members{font-size:.74rem;max-width:92px}
+  .top-r{gap:8px}
+  .btn-discord{padding:0 10px}
+}
+@media (max-width:370px){.brand-name{display:none}}
+
+/* ---------- ghirlande ---------- */
+.garland{width:100%;height:46px;display:block;pointer-events:none}
+.garland-top{position:absolute;left:0;right:0;top:0;z-index:2}
+.garland-edge{position:absolute;left:0;right:0;top:-2px;z-index:3}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow-x:clip;padding:84px 16px 120px}
+.hero-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:0 0 18px}
+.eyebrow::before{content:"";width:44px;height:2px;background:var(--gold)}
+h1.title{font-family:var(--serif);font-weight:700;font-size:clamp(3rem,8vw,6.6rem);line-height:.92;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h1.title span{display:block}
+h1.title span+span{color:var(--gold);font-style:italic;font-weight:600}
+.note-hand{display:inline-flex;align-items:flex-start;gap:6px;color:var(--ice);font-size:1.45rem;transform:rotate(-3deg);margin:12px 0 0 6px}
+.lead{font-size:1.2rem;max-width:34ch;margin:22px 0 30px;color:#e6ddc6}
+.cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;font-weight:700;font-size:1rem;text-decoration:none;border:0;line-height:1.1}
+.btn-primary{background:var(--gold);color:#1a1405;box-shadow:5px 5px 0 var(--red);border-radius:2px}
+.btn-primary:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 var(--red)}
+.btn-ghost{background:transparent;color:var(--ice);border:2px solid var(--ice);border-radius:999px}
+.btn-ghost:hover{background:rgba(191,230,245,.12)}
+.btn-pine{background:var(--pine);color:var(--cream);border-radius:2px;border:2px solid var(--pine-l)}
+.btn-pine:hover{background:var(--pine-l);color:#08210f}
+.link-test{background:none;border:0;padding:12px 0;color:var(--cream);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:5px;font-weight:500;min-height:44px}
+
+.polaroid-wrap{position:relative;display:grid;place-items:center;padding:30px 20px}
+.polaroid{position:relative;width:min(100%,400px);transform:rotate(-6deg);background:#f7f0dd;padding:16px 16px 62px;box-shadow:14px 14px 0 rgba(0,0,0,.5);border-radius:2px}
+.photo{aspect-ratio:1/1;border:1px solid rgba(0,0,0,.35);box-shadow:inset 0 0 0 3px #f7f0dd,inset 0 0 0 4px rgba(0,0,0,.25)}
+.logo-lg{width:100%;height:100%;background:var(--night)}
+.logo-lg .fb{font-size:clamp(1.6rem,5vw,2.6rem);padding:20px}
+.polaroid .cap{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-family:var(--hand);font-size:2.3rem;line-height:1;color:var(--red-d)}
+.tape{position:absolute;width:104px;height:30px;background:repeating-linear-gradient(-45deg,rgba(192,38,47,.92) 0 9px,rgba(250,246,236,.94) 9px 18px);box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.tape.t1{top:-12px;left:-30px;transform:rotate(-34deg)}
+.tape.t2{top:-12px;right:-30px;transform:rotate(34deg)}
+.sticker{position:absolute;pointer-events:none}
+.st-star{width:62px;height:62px;top:-4px;right:2px;transform:rotate(14deg)}
+.st-holly{width:84px;height:84px;bottom:6px;left:-6px;transform:rotate(-8deg)}
+.st-cane{width:62px;height:62px;right:-4px;bottom:46px;transform:rotate(12deg)}
+.st-bauble{width:52px;height:52px;left:-2px;top:10px;transform:rotate(-12deg)}
+@media (max-width:900px){
+  .hero{padding:72px 16px 96px}
+  .hero-in{grid-template-columns:1fr;gap:34px}
+  .polaroid{width:min(80vw,340px)}
+}
+
+/* ---------- reguli (hârtie) ---------- */
+.paper{position:relative;background:var(--paper);color:var(--ink);padding:96px 16px 96px;border-top:3px solid var(--gold)}
+.paper::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:repeating-linear-gradient(0deg,transparent 0 31px,rgba(28,34,51,.04) 31px 32px)}
+.paper-in{position:relative;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:320px 1fr;gap:56px;align-items:start}
+.side{position:sticky;top:76px}
+.side .kicker{font-size:.76rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--red-d);margin:0 0 6px}
+.side h2{font-family:var(--serif);font-weight:700;font-size:2.35rem;line-height:1.02;margin:0 0 6px;color:var(--ink)}
+.cat-count{margin:0 0 22px;color:var(--ink2);font-size:.95rem}
+.cat-count b{color:var(--red-d)}
+.cats{list-style:none;margin:0 0 22px;padding:0;border-top:1px solid rgba(28,34,51,.25)}
+.cat-btn{width:100%;display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:6px;text-align:left;background:none;border:0;border-bottom:1px solid rgba(28,34,51,.25);padding:12px 4px;min-height:48px;color:var(--ink)}
+.cat-btn .n{font-family:var(--serif);font-size:1.5rem;font-weight:700;color:var(--ink2)}
+.cat-btn .l{font-weight:500;line-height:1.25;font-size:.98rem}
+.cat-btn .c{font-size:.8rem;color:var(--ink2)}
+.cat-btn:hover{background:rgba(28,34,51,.05)}
+.cat-btn[aria-current="true"]{background:var(--ink);color:var(--cream)}
+.cat-btn[aria-current="true"] .n{color:var(--gold)}
+.cat-btn[aria-current="true"] .c{color:var(--ice)}
+.search{position:relative;margin-bottom:18px}
+.search label{display:block;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px;color:var(--ink2)}
+.search input{width:100%;min-height:48px;padding:0 14px;font:inherit;background:#fffaf0;color:var(--ink);border:2px solid var(--ink);border-radius:2px}
+.search input::placeholder{color:#6d7385}
+.side .btn{width:100%}
+
+.rules{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.rule{position:relative;border-bottom:1px solid rgba(28,34,51,.3);display:grid;grid-template-columns:92px 1fr;gap:6px;padding:14px 0}
+.rule-num{font-family:var(--serif);font-weight:700;font-size:3.6rem;line-height:.9;color:var(--red-d);font-variant-numeric:lining-nums;padding-top:6px}
+.rule h3{margin:0}
+.rule-toggle{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:none;border:0;padding:8px 8px 8px 0;min-height:56px;color:inherit}
+.rule-title{font-family:var(--serif);font-weight:700;font-size:1.75rem;line-height:1.1}
+.badge{font-family:var(--sans);font-weight:700;font-size:.72rem;letter-spacing:.1em;border:1.5px solid var(--ink);padding:1px 8px;border-radius:3px;white-space:nowrap;color:var(--ink)}
+.tog{margin-left:auto;flex:none;width:34px;height:34px;border:1.5px solid var(--ink);border-radius:50%;position:relative;opacity:.75}
+.tog::before,.tog::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;background:currentColor;transform:translate(-50%,-50%)}
+.tog::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .2s}
+.rule.open .tog::after{transform:translate(-50%,-50%) rotate(0)}
+.rule-toggle:hover .tog{opacity:1;background:rgba(28,34,51,.08)}
+.rule-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s ease}
+.rule.open .rule-panel{grid-template-rows:1fr}
+.rule-panel-in{overflow:hidden;visibility:hidden;transition:visibility .25s}
+.rule.open .rule-panel-in{visibility:visible}
+.rule-panel p{margin:6px 0 10px;padding:2px 0 2px 18px;border-left:4px solid var(--red);font-size:1.05rem;max-width:68ch}
+.rule-hl{margin:10px 0;padding:22px 20px 18px;background:var(--night);color:var(--cream);border:3px double var(--gold);border-top:3px double var(--gold);grid-template-columns:92px 1fr}
+.rule-hl .rule-num{color:var(--gold)}
+.rule-hl .badge,.rule-hl .tog{border-color:var(--gold);color:var(--gold)}
+.rule-hl .rule-panel p{border-left-color:var(--gold)}
+.rule-hl .vest{width:46px;height:46px;flex:none;color:var(--gold)}
+.ribbon{position:absolute;top:-1px;right:18px;background:var(--red);color:#fff;font-weight:700;font-size:.72rem;letter-spacing:.2em;padding:6px 12px 14px;clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 8px),0 100%)}
+.empty{padding:36px 8px;font-size:1.1rem}
+.empty b{font-family:var(--serif);font-size:1.6rem;display:block;margin-bottom:6px}
+.empty button{background:none;border:0;padding:6px 0;text-decoration:underline;text-underline-offset:4px;font-weight:700;color:var(--red-d);min-height:44px}
+@media (max-width:900px){
+  .paper{padding:80px 14px 64px}
+  .paper-in{grid-template-columns:1fr;gap:20px}
+  .side{position:static}
+  .side h2{font-size:2rem}
+  .cats{display:flex;overflow-x:auto;gap:8px;border:0;padding:2px 2px 10px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+  .cat-btn{width:auto;flex:none;scroll-snap-align:start;grid-template-columns:auto auto;gap:10px;border:1.5px solid var(--ink);padding:8px 14px;white-space:nowrap}
+  .cat-btn .c{display:none}
+  .cat-btn .n{font-size:1.2rem}
+  .rule,.rule-hl{grid-template-columns:54px 1fr}
+  .rule-num{font-size:2.4rem}
+  .rule-title{font-size:1.4rem}
+  .rule-hl{padding:22px 12px 14px}
+  .rule-hl .vest{width:34px;height:34px}
+  .tog{width:40px;height:40px}
+}
+
+/* ---------- footer ---------- */
+footer{position:relative;overflow-x:clip;background:var(--pine-d);border-top:3px solid var(--gold);padding:110px 16px 130px;text-align:center}
+footer .big{font-family:var(--serif);font-weight:700;font-size:clamp(2.6rem,10vw,8rem);line-height:.95;margin:0;color:var(--cream)}
+footer .big span{display:block;color:var(--gold);font-style:italic;font-weight:600}
+footer .wish{font-family:var(--hand);font-size:clamp(2rem,5vw,3rem);color:var(--ice);margin:20px 0 6px;transform:rotate(-2deg)}
+footer .tema{font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:#b9d2c4;margin:0}
+
+/* ---------- radio ---------- */
+.radio{position:fixed;left:0;top:0;z-index:60;width:248px;background:var(--night2);color:var(--cream);border:2px solid var(--gold);border-radius:6px;box-shadow:6px 6px 0 rgba(0,0,0,.45);visibility:hidden}
+.radio.ready{visibility:visible}
+.radio-handle{display:flex;align-items:center;gap:8px;padding:6px 8px 6px 10px;background:var(--night);border-bottom:2px solid var(--gold);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;min-height:44px;border-radius:4px 4px 0 0}
+.radio.dragging .radio-handle{cursor:grabbing}
+.grip{width:18px;height:22px;flex:none;background-image:radial-gradient(circle,var(--gold) 1.6px,transparent 2px);background-size:7px 7px;opacity:.9}
+.radio-label{font-family:var(--serif);font-weight:700;font-size:1.1rem;letter-spacing:.08em;text-transform:uppercase;flex:1}
+.radio-label small{display:block;font-family:var(--sans);font-size:.6rem;letter-spacing:.12em;color:var(--ice);font-weight:500;text-transform:none;margin-top:-2px}
+.icon-btn{display:grid;place-items:center;width:40px;height:40px;background:none;border:1.5px solid rgba(245,237,217,.45);border-radius:50%;color:var(--cream);padding:0;flex:none}
+.icon-btn:hover{border-color:var(--gold);color:var(--gold)}
+.icon-btn svg{width:18px;height:18px}
+.radio-body{padding:14px;display:grid;gap:10px}
+.radio.collapsed{width:auto;min-width:164px}
+.radio.collapsed .radio-body{display:none}
+.radio.collapsed .radio-handle{border-bottom:0;border-radius:4px}
+.yt-box{position:relative;width:216px;height:216px;background:#05070e;border:1px solid rgba(245,237,217,.3);display:grid;place-items:center;text-align:center;font-size:.82rem;color:var(--ice);padding:16px}
+.yt-box iframe{position:absolute;inset:0;width:216px;height:216px;border:0}
+.now{margin:0;font-size:.82rem;line-height:1.3;color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctrls{display:flex;align-items:center;justify-content:center;gap:12px}
+.ctrls .play{width:52px;height:52px;background:var(--gold);color:#1a1405;border-color:var(--gold)}
+.ctrls .play:hover{background:#f0c264;color:#1a1405}
+.vol{display:flex;align-items:center;gap:8px;color:var(--ice)}
+.vol input{flex:1;min-width:0;accent-color:var(--gold);height:28px}
+.ad-note{margin:0;padding:12px 8px 6px;font-size:.72rem;line-height:1.3;font-weight:700;background:#f7d117;color:#111;border:2px solid #111;background-image:repeating-linear-gradient(-45deg,#111 0 6px,#f7d117 6px 12px);background-size:100% 6px;background-repeat:no-repeat;background-position:top}
+.r-msg{margin:0;min-height:1.2em;font-size:.76rem;color:var(--ice);line-height:1.3}
+.r-link{font-size:.78rem;color:var(--gold);text-underline-offset:3px;min-height:24px}
+.ico-pause{display:none}
+.radio.is-playing .ico-play{display:none}
+.radio.is-playing .ico-pause{display:block}
+@media (max-width:700px){.radio{box-shadow:4px 4px 0 rgba(0,0,0,.4)}}
+
+/* ---------- test (dialog) ---------- */
+dialog{width:min(720px,calc(100vw - 24px));max-height:calc(100vh - 24px);padding:0;border:2px solid var(--gold);background:var(--night2);color:var(--cream);border-radius:6px;overflow:auto;box-shadow:10px 10px 0 rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(4,9,22,.82)}
+.dlg-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid rgba(227,176,75,.4);position:sticky;top:0;background:var(--night);z-index:2}
+.dlg-head h2{margin:0;font-family:var(--serif);font-size:1.6rem}
+#testBody{padding:18px}
+.t-small{font-size:.86rem;color:var(--ice);margin:10px 0}
+.lvls{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;border:0;padding:0;margin:0 0 18px}
+.lvls legend,.dur legend{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--gold);padding:0;margin-bottom:8px}
+.lvl{position:relative}
+.lvl input{position:absolute;opacity:0;inset:0;cursor:pointer;width:100%;height:100%;margin:0}
+.lvl span{display:block;border:2px solid rgba(245,237,217,.4);padding:12px 12px;min-height:76px;border-radius:3px}
+.lvl b{font-family:var(--serif);font-size:1.4rem;display:block;line-height:1.1}
+.lvl small{color:var(--ice);font-size:.78rem}
+.lvl input:checked+span{border-color:var(--gold);background:rgba(227,176,75,.14)}
+.lvl input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.dur{border:0;padding:0;margin:0 0 18px}
+.dur-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.dur input[type=range]{flex:1;min-width:150px;accent-color:var(--gold);height:32px}
+.dur input[type=number]{width:84px;min-height:44px;font:inherit;background:var(--night);color:var(--cream);border:2px solid rgba(245,237,217,.5);padding:0 8px;border-radius:3px}
+.best-row{display:flex;flex-wrap:wrap;gap:8px 20px;margin:14px 0;font-size:.9rem;color:var(--ice)}
+.best-row b{color:var(--cream)}
+.t-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.92rem;color:var(--ice);margin-bottom:8px}
+.timer{font-family:var(--serif);font-size:1.7rem;font-weight:700;color:var(--cream);font-variant-numeric:tabular-nums}
+.timer.low{color:#ff8e8e}
+.bar{height:6px;background:rgba(245,237,217,.2);margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--gold)}
+fieldset.q{border:0;margin:0;padding:0;min-width:0}
+fieldset.q legend{font-family:var(--serif);font-size:1.5rem;font-weight:600;line-height:1.25;padding:0;margin-bottom:14px}
+.opt{display:flex;gap:12px;align-items:flex-start;border:2px solid rgba(245,237,217,.35);padding:12px;margin-bottom:8px;cursor:pointer;border-radius:3px;line-height:1.4;min-height:52px}
+.opt:hover{border-color:var(--ice)}
+.opt input{margin-top:5px;width:18px;height:18px;accent-color:var(--gold);flex:none}
+.opt .k{font-weight:700;color:var(--gold);flex:none;width:1.3em}
+.opt:has(input:checked){border-color:var(--gold);background:rgba(227,176,75,.14)}
+.opt:has(input:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
+.t-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.t-nav .btn{min-height:48px;padding:0 20px}
+.btn-line{background:transparent;color:var(--cream);border:2px solid rgba(245,237,217,.6);border-radius:3px}
+.btn-line:hover{border-color:var(--gold);color:var(--gold)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.dot{width:36px;height:36px;border:1.5px solid rgba(245,237,217,.45);background:none;font-size:.8rem;border-radius:3px;padding:0}
+.dot.ans{background:rgba(227,176,75,.25);border-color:var(--gold)}
+.dot.cur{background:var(--gold);color:#1a1405;border-color:var(--gold);font-weight:700}
+.calc{text-align:center;padding:40px 10px}
+.calc p{font-family:var(--serif);font-size:1.8rem;margin:16px 0 0}
+.spin{width:44px;height:44px;margin:0 auto;border:4px solid rgba(245,237,217,.25);border-top-color:var(--gold);border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none;border-top-color:var(--gold);border-right-color:var(--gold)}}
+.res{text-align:center}
+.res .pct{font-family:var(--serif);font-size:clamp(3.6rem,14vw,6rem);font-weight:700;color:var(--gold);line-height:1}
+.res .sub{font-size:1.1rem;margin:4px 0 14px}
+.cool{margin:16px 0;padding:10px;border:1px dashed var(--ice);color:var(--ice);font-size:.92rem}
+details.rev{margin-top:18px;text-align:left}
+details.rev summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--gold)}
+.rv{border-top:1px solid rgba(245,237,217,.25);padding:10px 0;font-size:.92rem}
+.rv .st{font-weight:700}
+.rv .ok{color:#8fe0a8}
+.rv .bad{color:#ffa3a3}
+.rv p{margin:2px 0}
+@media (max-width:560px){.lvls{grid-template-columns:1fr}.lvl span{min-height:0}fieldset.q legend{font-size:1.3rem}}
+</style>
+</head>
+<body>
+
+<!-- definiții SVG reutilizabile -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="garlandPat" width="160" height="46" patternUnits="userSpaceOnUse">
+      <path d="M0 6 Q80 44 160 6" fill="none" stroke="#2f7a55" stroke-width="4" stroke-linecap="round"/>
+      <path d="M0 6 Q80 44 160 6" fill="none" stroke="#9fd3a8" stroke-width="1.2" stroke-dasharray="2 7" opacity=".7"/>
+      <g stroke="#3a3a2a" stroke-width="1.2">
+        <line x1="20" y1="14.5" x2="20" y2="19"/><line x1="60" y1="24" x2="60" y2="28.5"/>
+        <line x1="100" y1="24" x2="100" y2="28.5"/><line x1="140" y1="14.5" x2="140" y2="19"/>
+      </g>
+      <circle cx="20" cy="23.5" r="4.5" fill="#c0262f"/><circle cx="60" cy="33" r="4.5" fill="#e3b04b"/>
+      <circle cx="100" cy="33" r="4.5" fill="#bfe6f5"/><circle cx="140" cy="23.5" r="4.5" fill="#e3b04b"/>
+      <circle cx="18.6" cy="22" r="1.2" fill="#fff" opacity=".8"/><circle cx="58.6" cy="31.5" r="1.2" fill="#fff" opacity=".8"/>
+      <circle cx="98.6" cy="31.5" r="1.2" fill="#fff" opacity=".8"/><circle cx="138.6" cy="22" r="1.2" fill="#fff" opacity=".8"/>
+    </pattern>
+    <g id="cloudShape">
+      <circle cx="60" cy="56" r="26"/><circle cx="100" cy="40" r="34"/><circle cx="142" cy="48" r="28"/>
+      <circle cx="174" cy="60" r="18"/><circle cx="34" cy="62" r="16"/><rect x="34" y="56" width="158" height="22" rx="11"/>
+    </g>
+    <symbol id="s-star" viewBox="0 0 64 64"><polygon points="32,4 39.05,22.29 58.63,23.35 43.41,35.71 48.46,54.65 32,44 15.54,54.65 20.59,35.71 5.37,23.35 24.95,22.29" fill="#e3b04b" stroke="#8a5c0b" stroke-width="2.5" stroke-linejoin="round"/><polygon points="32,12 36,23 32,32 28,23" fill="#fff3c4" opacity=".7"/></symbol>
+    <symbol id="s-holly" viewBox="0 0 64 64"><path d="M30 38 C18 40 6 32 4 20 C16 18 28 26 30 38Z" fill="#1f7a4f" stroke="#0e3d29" stroke-width="2"/><path d="M34 38 C46 40 58 32 60 20 C48 18 36 26 34 38Z" fill="#2a8f5f" stroke="#0e3d29" stroke-width="2"/><path d="M30 38 C22 32 14 26 8 22 M34 38 C42 32 50 26 56 22" stroke="#0e3d29" stroke-width="1.3" fill="none"/><circle cx="32" cy="40" r="6.5" fill="#c0262f" stroke="#6e0f16" stroke-width="2"/><circle cx="24" cy="46" r="6" fill="#c0262f" stroke="#6e0f16" stroke-width="2"/><circle cx="40" cy="46" r="6" fill="#c0262f" stroke="#6e0f16" stroke-width="2"/><circle cx="30" cy="38" r="1.6" fill="#fff" opacity=".8"/></symbol>
+    <symbol id="s-cane" viewBox="0 0 64 64"><path d="M46 60 V22 a12 12 0 1 0 -24 0" fill="none" stroke="#fffaf0" stroke-width="10" stroke-linecap="round"/><path d="M46 60 V22 a12 12 0 1 0 -24 0" fill="none" stroke="#c0262f" stroke-width="10" stroke-dasharray="6 6"/><path d="M46 60 V22 a12 12 0 1 0 -24 0" fill="none" stroke="#5a1015" stroke-width="1" opacity=".4"/></symbol>
+    <symbol id="s-bauble" viewBox="0 0 64 64"><rect x="27" y="6" width="10" height="8" fill="#e3b04b" stroke="#8a5c0b" stroke-width="1.8"/><circle cx="32" cy="38" r="22" fill="#c0262f" stroke="#6e0f16" stroke-width="2.5"/><path d="M12 36 Q32 46 52 36" fill="none" stroke="#e3b04b" stroke-width="3"/><path d="M13 44 Q32 54 51 44" fill="none" stroke="#e3b04b" stroke-width="2"/><path d="M20 26 Q23 20 30 19" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/></symbol>
+    <symbol id="s-vest" viewBox="0 0 64 64"><path d="M18 8 L28 14 H36 L46 8 L58 18 L53 30 V57 H11 V30 L6 18 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M32 14 V57 M18 8 L20 24 M46 8 L44 24 M16 40 H27 M37 40 H48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<!-- fundal -->
+<div id="sky" aria-hidden="true">
+  <svg class="cloud c1" style="--x:8%" viewBox="0 0 220 90"><use href="#cloudShape"/></svg>
+  <svg class="cloud c2" style="--x:70%" viewBox="0 0 220 90"><use href="#cloudShape"/></svg>
+  <svg class="cloud c3" style="--x:35%" viewBox="0 0 220 90"><use href="#cloudShape"/></svg>
+  <svg class="cloud c4" style="--x:82%" viewBox="0 0 220 90"><use href="#cloudShape"/></svg>
+  <svg class="cloud c5" style="--x:50%" viewBox="0 0 220 90"><use href="#cloudShape"/></svg>
+  <svg class="cloud c6" style="--x:18%" viewBox="0 0 220 90"><use href="#cloudShape"/></svg>
+</div>
+<svg id="firs" aria-hidden="true" preserveAspectRatio="none"><defs><pattern id="firPat" width="380" height="220" patternUnits="userSpaceOnUse"></pattern></defs><rect width="100%" height="100%" fill="url(#firPat)"/></svg>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<div class="page">
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#top" aria-label="Început pagină">
+      <span class="logo-box logo-sm" data-logo><img alt="" hidden><span class="fb" data-server-short></span></span>
+      <span class="brand-name" data-server></span>
+    </a>
+    <div class="top-r">
+      <div class="members" id="members" aria-live="polite" title="Număr aproximativ de membri pe Discord">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17.5 14c2.4.2 4 1.9 4 4.5"/></svg>
+        <span id="membersTxt">Se încarcă…</span>
+      </div>
+      <a class="btn-discord" id="discordBtn" target="_blank" rel="noopener noreferrer">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H11l-5 4v-4H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg>
+        Discord
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="heroTitle">
+  <svg class="garland garland-top" aria-hidden="true"><rect width="100%" height="46" fill="url(#garlandPat)"/></svg>
+  <div class="hero-in">
+    <div>
+      <p class="eyebrow">Roblox Roleplay · Regulament</p>
+      <h1 class="title" id="heroTitle" data-server-split></h1>
+      <p class="note-hand hand" aria-hidden="true">citește-l înainte să joci
+        <svg width="46" height="34" viewBox="0 0 46 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 4 C20 2 36 8 40 26"/><path d="M33 22 L40 27 L44 19"/></svg>
+      </p>
+      <p class="lead">Joacă cinstit, povestește frumos și lasă fiecare scenă să conteze. Regulile de mai jos țin orașul în picioare, mai ales iarna.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#reguli">Citește regulamentul</a>
+        <button class="btn btn-ghost" id="heroRadio" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9h16v11H4z"/><path d="M4 9l13-5"/><circle cx="9" cy="14.5" r="2.5"/><path d="M15 13h2.5M15 16h2.5"/></svg>
+          Ascultă radioul
+        </button>
+        <button class="link-test" type="button" data-open-test>Testează-te din regulament</button>
+      </div>
+    </div>
+    <div class="polaroid-wrap">
+      <div class="polaroid">
+        <span class="tape t1" aria-hidden="true"></span><span class="tape t2" aria-hidden="true"></span>
+        <div class="photo"><span class="logo-box logo-lg" data-logo><img alt="Logo server" hidden><span class="fb" data-server></span></span></div>
+        <span class="cap" aria-hidden="true">Crăciun</span>
+        <svg class="sticker st-star" aria-hidden="true"><use href="#s-star"/></svg>
+        <svg class="sticker st-holly" aria-hidden="true"><use href="#s-holly"/></svg>
+        <svg class="sticker st-cane" aria-hidden="true"><use href="#s-cane"/></svg>
+        <svg class="sticker st-bauble" aria-hidden="true"><use href="#s-bauble"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="paper" id="reguli" aria-labelledby="catName">
+  <svg class="garland garland-edge" aria-hidden="true"><rect width="100%" height="46" fill="url(#garlandPat)"/></svg>
+  <div class="paper-in">
+    <aside class="side">
+      <p class="kicker">Regulament</p>
+      <h2 id="catName" tabindex="-1"></h2>
+      <p class="cat-count" id="catCount" aria-live="polite"></p>
+      <ol class="cats" id="cats"></ol>
+      <div class="search">
+        <label for="q">Caută în categorie</label>
+        <input id="q" type="search" placeholder="ex. MG, vehicul, ban…" autocomplete="off">
+      </div>
+      <button class="btn btn-pine" type="button" data-open-test>Testează-te din regulament</button>
+    </aside>
+    <div>
+      <ol class="rules" id="rules"></ol>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <svg class="garland garland-edge" aria-hidden="true"><rect width="100%" height="46" fill="url(#garlandPat)"/></svg>
+  <p class="big" data-server-split></p>
+  <p class="wish">Sărbători fericite!</p>
+  <p class="tema">Tema Crăciun</p>
+</footer>
+</div>
+
+<!-- radio -->
+<aside class="radio" id="radio" aria-label="Radio">
+  <div class="radio-handle" id="radioHandle" tabindex="0" role="group" aria-label="Mâner de tragere pentru radio. Folosește săgețile pentru a muta.">
+    <span class="grip" aria-hidden="true"></span>
+    <span class="radio-label">Radio<small>trage de mâner</small></span>
+    <button class="icon-btn" id="radioToggle" type="button" aria-expanded="true" aria-controls="radioBody" aria-label="Strânge radioul">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path id="tgIco" d="M6 15l6-6 6 6"/></svg>
+    </button>
+  </div>
+  <div class="radio-body" id="radioBody">
+    <div class="yt-box" id="ytBox"><span id="ytPoster">Apasă play pentru a încărca playerul YouTube.</span><div id="ytMount"></div></div>
+    <p class="now" id="radioTitle"></p>
+    <div class="ctrls">
+      <button class="icon-btn" id="rPrev" type="button" aria-label="Piesa anterioară"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2.5v14H6zM20 5v14L9.5 12z"/></svg></button>
+      <button class="icon-btn play" id="rPlay" type="button" aria-label="Redare / pauză">
+        <svg class="ico-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width:24px;height:24px"><path d="M7 4.5v15L20 12z"/></svg>
+        <svg class="ico-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width:24px;height:24px"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+      </button>
+      <button class="icon-btn" id="rNext" type="button" aria-label="Piesa următoare"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.5 5H18v14h-2.5zM4 5v14l10.5-7z"/></svg></button>
+    </div>
+    <label class="vol"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg><span class="sr-only">Volum</span><input id="rVol" type="range" min="0" max="100" step="1" value="70"></label>
+    <p class="ad-note">Posibil ca radioul să aibă reclame. Nu putem să vă ajutăm cu acest lucru.</p>
+    <p class="r-msg" id="rMsg" role="status" aria-live="polite"></p>
+    <a class="r-link" id="rLink" href="#" target="_blank" rel="noopener noreferrer">Deschide în YouTube</a>
+  </div>
+</aside>
+
+<!-- test -->
+<dialog id="testDlg" aria-labelledby="testTitle">
+  <div class="dlg-head">
+    <h2 id="testTitle">Testează-te din regulament</h2>
+    <button class="icon-btn" id="testClose" type="button" aria-label="Închide fereastra testului"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div id="testBody"></div>
+</dialog>
+
+<script>
+"use strict";
+/* =========================================================
+   DATE — se modifică direct aici
+   ========================================================= */
+const SERVER_NAME = "EHMRV2 #REMONDADA";
+const DISCORD_URL = "https://discord.gg/UvZ6hNPjsv";
+const DISCORD_CODE = "UvZ6hNPjsv";
+
+const CATEGORII = [
+  { id: "p1", nume: "Regulament Roleplay – Partea 1" },
+  { id: "p2", nume: "Regulament Roleplay – Partea 2" },
+  { id: "speciale", nume: "Reguli Speciale" }
+];
+
+const REGULI = [
+      // ===== PARTEA 1 =====
+      { id: "ic", cat: "p1", abr: "IC", titlu: "In-Character", text: "IC reprezintă tot ceea ce face și spune personajul tău în joc. Trebuie să te comporți conform rolului ales și să nu amesteci viața reală cu cea din joc. Problemele tehnice se discută OOC, nu în timpul roleplay-ului. Conflictele IC nu trebuie continuate pe Discord." },
+      { id: "ooc", cat: "p1", abr: "OOC", titlu: "Out-Of-Character", text: "OOC reprezintă discuțiile care țin de persoana reală, nu de personaj. Problemele tehnice, lag-ul și discuțiile fără legătură cu roleplay-ul sunt considerate OOC. Acestea trebuie purtate doar prin canalele sau comenzile permise." },
+      { id: "mg", cat: "p1", abr: "MG", titlu: "Metagaming", text: "Reprezintă folosirea informațiilor obținute OOC în scop IC. Nu ai voie să folosești informații aflate de pe Discord, live-uri sau de la alți jucători în afara jocului, dacă personajul tău nu le-a descoperit IC." },
+      { id: "pg", cat: "p1", abr: "PG", titlu: "Powergaming", text: "Reprezintă efectuarea unor acțiuni nerealiste sau imposibile ori forțarea unui roleplay în avantajul propriu. Nu poți ignora consecințele unui accident și nici nu poți impune acțiuni asupra altui jucător fără să îi oferi posibilitatea de a reacționa." },
+      { id: "rk", cat: "p1", abr: "RK", titlu: "Revenge Kill", text: "Reprezintă întoarcerea pentru răzbunare după ce personajul tău a murit într-un conflict. După PK, nu ai voie să revii pentru a continua conflictul sau pentru a te răzbuna." },
+      { id: "mx", cat: "p1", abr: "MX", titlu: "Mixing", text: "Reprezintă amestecarea informațiilor IC cu cele OOC. Este interzis să folosești în conversațiile IC expresii precum „am lag”, „îți dau add pe Discord” sau „chem un admin”. Păstrează separat cele două tipuri de comunicare." },
+      { id: "ck", cat: "p1", abr: "CK", titlu: "Character Kill", text: "Reprezintă moartea definitivă a personajului. Acesta își pierde povestea și progresul, conform procedurilor serverului. CK-ul poate fi voluntar sau aplicat cu aprobarea staff-ului. Niciun jucător nu poate aplica singur un CK altui personaj." },
+      { id: "pk", cat: "p1", abr: "PK", titlu: "Player Kill", text: "Reprezintă moartea temporară a personajului. După revenirea la spital, acesta își poate continua viața, dar trebuie să uite evenimentele care au dus la moartea sa, conform regulamentului serverului. Nu ai voie să revii pentru a continua conflictul." },
+      { id: "chicken", cat: "p1", abr: "CR", titlu: "Chicken Run", text: "Reprezintă alergarea nerealistă în zig-zag sau în cerc pentru evitarea focurilor de armă. În timpul unui conflict trebuie să te deplasezi realist și să respecți regula No-Fear." },
+      { id: "rpscarbos", cat: "p1", abr: "", titlu: "Roleplay Scârbos", text: "Reprezintă scenariile degradante, abuzive, sexuale sau extrem de violente. Acestea sunt interzise fără acordul OOC al participanților, acolo unde regulamentul permite desfășurarea lor. Acordul nu face permise acțiunile interzise de server." },
+      { id: "os", cat: "p1", abr: "OS", titlu: "Olympic Swim", text: "Reprezintă folosirea înotului în mod nerealist pentru a scăpa de poliție sau de alte situații IC. Trebuie să respecți limitele fizice ale personajului și să nu folosești înotul pentru a evita artificial un roleplay." },
+      { id: "bh", cat: "p1", abr: "BH", titlu: "Bunny Hop", text: "Reprezintă folosirea săriturilor repetate pentru a te deplasa mai repede sau pentru a obține un avantaj. Este interzis să abuzezi de această mecanică în timpul deplasării, urmăririlor sau conflictelor." },
+      { id: "ph", cat: "p1", abr: "PH", titlu: "Post Hunt", text: "Reprezintă urmărirea repetată și intenționată a unui jucător pentru a-l provoca sau ataca fără un motiv IC justificat. Orice urmărire sau conflict trebuie să aibă un context roleplay." },
+      // ===== PARTEA 2 =====
+      { id: "rdm", cat: "p2", abr: "RDM", titlu: "Random Deathmatch", text: "RDM reprezintă atacarea sau omorârea unui jucător fără un motiv IC justificat. Orice atac trebuie să aibă un context roleplay clar. Este interzis să ataci fără motiv sau din răzbunare OOC." },
+      { id: "vdm", cat: "p2", abr: "VDM", titlu: "Vehicle Deathmatch", text: "VDM reprezintă folosirea intenționată a unui vehicul pentru a lovi sau omorî jucători fără motiv IC. Nu folosi mașina ca armă și nu lovi intenționat persoane fără un context roleplay." },
+      { id: "nf", cat: "p2", abr: "NF", titlu: "No-Fear", text: "No-Fear reprezintă lipsa fricii în situații care pun viața personajului în pericol. Reacționează realist când ești amenințat și nu ignora pericolele doar pentru a obține un avantaj." },
+      { id: "frp", cat: "p2", abr: "FRP", titlu: "Fail Roleplay", text: "Fail Roleplay reprezintă acțiunile nerealiste care afectează un scenariu. Respectă logica jocului, consecințele acțiunilor tale și interacțiunile cu ceilalți jucători. Nu ignora situațiile IC." },
+      { id: "cl", cat: "p2", abr: "CL", titlu: "Combat Logging", text: "Combat Logging reprezintă părăsirea intenționată a serverului pentru a evita un conflict sau consecințele unui roleplay. Nu ieși în timpul unei urmăriri, al unui jaf sau al unei interacțiuni IC. Pentru probleme tehnice, anunță staff-ul." },
+      { id: "cb", cat: "p2", abr: "CB", titlu: "Cop Baiting", text: "Cop Baiting reprezintă provocarea intenționată a poliției pentru a începe o urmărire sau un conflict fără motiv IC. Interacțiunile cu agenții trebuie să fie naturale și justificate roleplay." },
+      { id: "carram", cat: "p2", abr: "CR", titlu: "Car Ramming", text: "Car Ramming reprezintă lovirea sau împingerea intenționată a vehiculelor altor jucători fără motiv IC. Nu folosi mașina pentru a avaria, bloca sau împinge abuziv alte vehicule." },
+      { id: "sza", cat: "p2", abr: "SZA", titlu: "Safe Zone Abuse", text: "Safe Zone Abuse reprezintă folosirea unei zone sigure pentru a evita un conflict sau pentru a obține avantaje. Nu intra intenționat într-o Safe Zone pentru a scăpa de poliție și nu provoca jucători dintr-o zonă protejată." },
+      { id: "bugabuse", cat: "p2", abr: "", titlu: "Bug Abuse", text: "Bug Abuse reprezintă exploatarea erorilor jocului sau serverului pentru a obține avantaje. Nu folosi bug-uri pentru bani, obiecte sau beneficii. Orice eroare descoperită trebuie raportată staff-ului." },
+      { id: "fd", cat: "p2", abr: "FD", titlu: "Fail Driving", text: "Fail Driving reprezintă conducerea nerealistă, fără respectarea condițiilor drumului și a limitelor vehiculului. Condu în funcție de mașină și teren; nu circula pe unde vehiculul nu ar putea ajunge în mod normal." },
+      { id: "rprefusal", cat: "p2", abr: "", titlu: "RP Refusal", text: "RP Refusal reprezintă refuzul intenționat de a participa la un scenariu roleplay valid. Nu ignora acțiunile altor jucători și nu părăsi o situație IC fără un motiv întemeiat." },
+      { id: "insulta", cat: "p2", abr: "", titlu: "Insultă OOC", text: "Insulta OOC reprezintă jignirea, amenințarea sau hărțuirea unui jucător în afara personajului. Nu transforma conflictele IC în atacuri personale pe Discord sau în alte medii. Respectă membrii comunității." },
+      { id: "ss", cat: "p2", abr: "SS", titlu: "Stream Sniping", text: "Stream Sniping reprezintă folosirea informațiilor din transmisiunile live pentru a obține avantaje IC. Nu folosi informațiile despre locația sau planurile unui jucător dacă personajul tău nu le-a aflat în joc." },
+      { id: "be", cat: "p2", abr: "BE", titlu: "Ban Evading", text: "Ban Evading reprezintă evitarea unei sancțiuni prin folosirea altui cont sau a altor metode. Nu reveni pe server în perioada banului folosind un cont alternativ sau contul altei persoane." },
+      { id: "cheat", cat: "p2", abr: "", titlu: "Cheat / Hack / Exploit", text: "Reprezintă folosirea programelor, scripturilor sau modificărilor care oferă avantaje nepermise. Sunt interzise hack-urile, cheat-urile, exploit-urile și funcțiile nepermise din programe precum Bloxstrap. Modificările FOV sunt interzise doar dacă regulamentul nu le permite. Trișarea poate duce la ban permanent." },
+      // ===== REGULI SPECIALE (cardul acesta este evidențiat vizual) =====
+      { id: "vesta", cat: "speciale", abr: "", titlu: "Vesta Antiglonț", evidentiat: true, text: "Criminalii nu au voie să poarte vestă antiglonț. Nici agenții Undercover nu au voie să folosească vesta cât timp sunt sub acoperire. Vesta antiglonț este permisă doar în cadrul poliției, în uniforma oficială. Încălcarea acestei reguli se sancționează de către staff. Vesta se obține cu Robux." },
+      // ===== REGULI SPECIALE SUPLIMENTARE =====
+      { id: "veste-cb-uc", cat: "speciale", abr: "", titlu: "Veste Crime Boss / Undercover", text: "Folosirea vestelor Crime Boss sau Undercover este strict interzisă." },
+      { id: "automate", cat: "speciale", abr: "", titlu: "Automatele de mâncare", text: "Automatele de mâncare sunt legale. Poliția nu are voie să intervină sau să ajungă la acestea, deoarece jucătorii doar își cumpără produse." },
+      { id: "skinuri", cat: "speciale", abr: "", titlu: "Skin-uri", text: "Serverul nu acceptă skin-uri non-umane, precum cele de animale sau alte creaturi." },
+      { id: "sias", cat: "speciale", abr: "", titlu: "Regula No Fear – Sias", text: "Sias are dreptul să facă No Fear dacă este atacat de mai puțin de 2 jucători, deoarece este antrenat." },
+      { id: "accidente", cat: "speciale", abr: "", titlu: "Accidente", text: "Accidentele se rulează cu /me doar în anumite cazuri; având în vedere că Roblox este împărțit în mai multe grupe de vârstă, cel mai bine este ca după fiecare accident să stai pe loc 3–4 secunde." }
+];
+
+/* PLAYLIST — 100 de poziții, în ordinea dată: [titlu, artist, ID YouTube].
+   ID gol ("") = videoclip încă neidentificat/neverificat; piesa este sărită la redare.
+   Verificate doar prin YouTube oEmbed (public + permite încorporarea): Ponte Pa Mi (ff0I7u17fWU) și
+   Burj Khalifa (V1KQhdiYJ2k — reîncărcare pe canalul „Sheik", nu clipul oficial; înlocuiește-l dacă ai linkul oficial). */
+const PLAYLIST = [
+["Burj Khalifa","Tzanca Uraganu","V1KQhdiYJ2k"],
+["Ți-am furat femeia","Madatoriceli",""],
+["Ponte Pa Mi","Ursaru","ff0I7u17fWU"],
+["Foc, Foc, Foc","Florin Salam",""],
+["Antalya","Costel Biju",""],
+["MAMACITA DALE","Madatoriceli",""],
+["Havana","Tzanca Uraganu",""],
+["Ce Motor","Ursaru",""],
+["Ferrari","Dani Mocanu",""],
+["Jamaica","Luis Gabriel",""],
+["Simpatica","Madatoriceli",""],
+["Ciocolata","Tzanca Uraganu",""],
+["Ciumi Ciumi","Ursaru",""],
+["Jura-te pe viața ta","Florin Salam",""],
+["Gigolo","Costel Biju",""],
+["Formula 1","Tzanca Uraganu",""],
+["Nebunatica","Madatoriceli",""],
+["Parai","Ursaru",""],
+["Info de la Napoli","Dani Mocanu",""],
+["Toate diamantele","Luis Gabriel",""],
+["Damelo","Tzanca Uraganu",""],
+["NA BELEA","Madatoriceli",""],
+["Gagica-ta","Ursaru",""],
+["Câtă fericire","Florin Salam",""],
+["Lalele Mentolate","Iuly Neamțu",""],
+["Emirate","Tzanca Uraganu",""],
+["BOT","Madatoriceli",""],
+["Frikicita","Ursaru",""],
+["Regele","Dani Mocanu",""],
+["Santa Monica","Luis Gabriel",""],
+["Meneaito","Tzanca Uraganu",""],
+["Trag în ea","Madatoriceli",""],
+["Eu plec cu ea","Ursaru",""],
+["Încă un păcat","Florin Salam",""],
+["Kawasaki","Iuly Neamțu",""],
+["Trotinete","Tzanca Uraganu",""],
+["CATEL","Madatoriceli",""],
+["Tziganka","Ursaru",""],
+["Viața mea","Dani Mocanu",""],
+["Te pup","Bogdan DLP",""],
+["Alo Baza Baza","Tzanca Uraganu",""],
+["ES EL MADATORICELLI","Madatoriceli",""],
+["Toată seara","Ursaru",""],
+["Fetele de la birou","Florin Salam",""],
+["E bună rău pe bași","Costel Biju",""],
+["Noaptea Golanii","Tzanca Uraganu",""],
+["Reggaeton","Madatoriceli",""],
+["Pun mâna pe ea","Ursaru",""],
+["Made in Romania","Ionuț Cercel",""],
+["Plătesc eu diferența","Leo de la Roșiori",""],
+["Aș renunța","Florin Salam",""],
+["RAKATA","Ursaru",""],
+["Aladam","Bogdan DLP",""],
+["Banii","Tzanca Uraganu",""],
+["Nebun de legat","Ursaru",""],
+["Toți vrem să ne naștem regi","Florin Salam",""],
+["Bambolina","Iuly Neamțu",""],
+["Criminala","Madatoriceli",""],
+["Inimă fără noroc","Luis Gabriel",""],
+["Ferrari","Dani Mocanu",""],
+["Buzele cu Roșu Închis","Tzanca Uraganu",""],
+["Los Diamantes","Ursaru",""],
+["Tăticul meu, fetița mea","Florin Salam",""],
+["Boierul ăsta nu cumpără nici nu vinde","Costel Biju",""],
+["PASTA","Madatoriceli",""],
+["Santa Monica","Luis Gabriel",""],
+["Marimea J-Lo","Tzanca Uraganu",""],
+["Jos Centura","Ursaru",""],
+["Tinerețe","Leo de la Roșiori",""],
+["Bine Mă","Florin Salam",""],
+["Auu, Auu","Madatoriceli",""],
+["Problema","Ursaru",""],
+["Havana","Tzanca Uraganu",""],
+["Antalya","Costel Biju",""],
+["O să regreți","Madatoriceli",""],
+["Gipsy Brasiliero","Ursaru",""],
+["Prințesa și Lăutarul","Lele",""],
+["Jamaica","Luis Gabriel",""],
+["Fluier după ea","Madatoriceli",""],
+["Plătesc eu diferența","Leo de la Roșiori",""],
+["Burj Khalifa","Tzanca Uraganu","V1KQhdiYJ2k"],
+["Vorbește degeaba","Ursaru",""],
+["Gigolo","Costel Biju",""],
+["Criminal","Madatoriceli",""],
+["Foc, Foc, Foc","Florin Salam",""],
+["Meneaito","Tzanca Uraganu",""],
+["RAKATA","Ursaru",""],
+["Kawasaki","Iuly Neamțu",""],
+["Te pup","Bogdan DLP",""],
+["NA BELEA","Madatoriceli",""],
+["Ferrari","Dani Mocanu",""],
+["Ciumi Ciumi","Ursaru",""],
+["Ciocolata","Tzanca Uraganu",""],
+["Toate diamantele","Luis Gabriel",""],
+["Frikicita","Ursaru",""],
+["Fetele de la birou","Florin Salam",""],
+["Lalele Mentolate","Iuly Neamțu",""],
+["Ponte Pa Mi","Ursaru","ff0I7u17fWU"],
+["Formula 1","Tzanca Uraganu",""],
+["ES EL MADATORICELLI","Madatoriceli",""]
+];
+
+/* BANCA DE ÎNTREBĂRI: [text, [variante], indexul variantei corecte (sau listă de indecși dacă sunt mai multe corecte)] */
+const BANK = {
+  easy: [ 
+["Ce înseamnă IC?",["In Character","Out Of Character","Meta Gaming"],0],
+["Ce înseamnă OOC?",["In Character","Out Of Character","Power Gaming"],1],
+["Ce înseamnă MG?",["Ucidere fără motiv","Folosirea informațiilor OOC în avantaj IC","Conducere nerealistă"],1],
+["Ce înseamnă PG?",["Forțarea unor acțiuni sau rezultate nerealiste în RP","Ucidere fără motiv","Folosirea unui live"],0],
+["Ce înseamnă RK?",["Revenirea pentru răzbunare după eliminare","Folosirea unui bug","Lovirea cu mașina"],0],
+["Ce înseamnă RDM?",["Conducere nerealistă","Uciderea fără motiv RP valid","Părăsirea serverului"],1],
+["Ce înseamnă VDM?",["Folosirea vehiculului pentru a ataca intenționat un personaj","Folosirea informațiilor OOC","Insulte OOC"],0],
+["Ce înseamnă No-Fear?",["Ignorarea fricii în fața unui pericol credibil","Folosirea unui bug","Uciderea fără motiv"],0],
+["Ce înseamnă Combat Logging?",["Părăsirea serverului pentru a evita o situație RP","Conducerea nerealistă","Înotul nerealist"],0],
+["Ce înseamnă Bunny Hop?",["Sărituri repetate pentru deplasare nerealistă","Înot nerealist","Ucidere fără motiv"],0],
+["Ce înseamnă Olympic Swim?",["Conducere nerealistă","Înot nerealist pentru obținerea unui avantaj","Folosirea unui live"],1],
+["Ce înseamnă Fail Driving?",["Conducerea într-un mod nerealist","Folosirea informațiilor OOC","Uciderea fără motiv"],0],
+["Ce înseamnă Cop Baiting?",["Provocarea intenționată a poliției fără motiv RP justificat","Folosirea unui bug","Părăsirea serverului"],0],
+["Ce înseamnă Stream Sniping?",["Folosirea unui live pentru a obține informații și avantaj în joc","Conducerea nerealistă","Revenirea după eliminare"],0],
+["Ce înseamnă Ban Evading?",["Intrarea cu alt cont pentru evitarea unei sancțiuni","Uciderea fără motiv","Înotul nerealist"],0],
+["Ce înseamnă Bug Abuse?",["Exploatarea unui bug pentru obținerea unui avantaj","Insultarea unui jucător","Folosirea unui vehicul"],0],
+["Ce înseamnă RP Refusal?",["Refuzul nejustificat de a participa la o scenă RP","Uciderea fără motiv","Folosirea unui live"],0],
+["Ce înseamnă OOC Insults?",["Insultarea altor jucători în afara personajului","Conducerea nerealistă","Lovirea cu mașina"],0],
+["Ce înseamnă Car Ramming?",["Lovirea intenționată a altui vehicul cu mașina","Uciderea fără motiv","Folosirea unui live"],0],
+["Ce înseamnă Safe Zone Abuse?",["Folosirea unei zone sigure pentru a evita o situație RP","Folosirea unui bug","Revenirea pentru răzbunare"],0],
+["Ce înseamnă CK?",["Character Kill","Player Kill","Meta Gaming"],0],
+["Ce înseamnă PK?",["Power Gaming","Player Kill","Fail Driving"],1],
+["Ce înseamnă FRP?",["Fail Roleplay","Stream Sniping","Car Ramming"],0],
+["Ce înseamnă Chicken Run?",["Mișcări nerealiste pentru evitarea atacurilor","Folosirea unui live","Părăsirea serverului"],0],
+["Ce înseamnă Post Hunt?",["Urmărirea sau hărțuirea nejustificată după o acțiune RP","Folosirea unui bug","Conducerea nerealistă"],0],
+["Este permis să folosești informații de pe Discord pentru a afla o locație IC?",["Da, mereu","Nu, poate fi MG","Doar noaptea"],1],
+["Este permis să omori un jucător fără motiv RP valid?",["Da","Nu, poate fi RDM","Doar dacă ai armă"],1],
+["Este permis să lovești intenționat un personaj cu mașina fără motiv RP?",["Da","Nu, poate fi VDM","Doar dacă mașina este rapidă"],1],
+["Ce trebuie să faci când ești amenințat într-o situație RP credibilă (personaj obișnuit, nu SIAS)?",["Să ignori amenințarea","Să reacționezi realist la pericol","Să părăsești serverul"],1],
+["Este permis să folosești cheats sau hacks?",["Da, dacă nu ești prins","Nu, sunt interzise","Doar în afara orașului"],1],
+["Este permis să folosești informații dintr-un live pentru a găsi un jucător?",["Da","Nu, poate fi Stream Sniping","Doar dacă ești polițist"],1],
+["Este permis să părăsești serverul pentru a evita o scenă RP?",["Da","Nu, poate fi Combat Logging","Doar dacă ești urmărit"],1],
+["Ce trebuie să faci după un accident?",["Să ignori accidentul","Să ții cont de accident și să reacționezi realist","Să părăsești serverul"],1],
+["Cât timp este recomandat să rămâi nemișcat după un accident?",["1 secundă","3–4 secunde","30 de secunde"],1],
+["Este obligatoriu /me după fiecare accident?",["Da, mereu","Nu, nu este obligatoriu după fiecare accident","Doar pentru poliție"],1],
+["Sunt permise skin-urile non-umane pe server?",["Da","Nu, sunt interzise","Doar în facțiuni"],1],
+["Sunt permise vestele Crime Boss și Undercover?",["Da","Nu, sunt interzise","Doar noaptea"],1],
+["Sunt legale automatele de mâncare?",["Nu","Da","Doar pentru poliție"],1],
+["Poate poliția interveni doar pentru că un jucător cumpără mâncare de la automat?",["Da","Nu","Doar noaptea"],1],
+["Când se aplică excepția specială No-Fear pentru Sias?",["Când este atacat de mai puțin de doi jucători","Când este atacat de trei jucători","În orice situație"],0],
+["Dacă Sias este atacat de exact doi jucători, se aplică excepția?",["Da","Nu","Doar dacă are armă"],1],
+["Ce reprezintă o acțiune IC?",["O acțiune realizată de personaj în joc","O discuție pe Discord","Un mesaj OOC"],0],
+["Ce reprezintă o acțiune OOC?",["O arestare","O comunicare în afara rolului personajului","O urmărire"],1],
+["Este permis să exploatezi un bug pentru a obține bani?",["Da","Nu","Doar dacă nu te vede nimeni"],1],
+["Este permis să controlezi reacția altui personaj prin /me?",["Da, în orice situație","Nu, nu trebuie să impui unilateral rezultatul asupra altui personaj","Doar dacă ai experiență"],1],
+["Ce reprezintă o amenințare credibilă în RP?",["O situație în care personajul are motive reale să perceapă un pericol","O glumă OOC","O conversație pe Discord"],0],
+["Ce trebuie să faci dacă descoperi un bug?",["Să îl exploatezi","Să nu îl folosești pentru avantaj","Să îl folosești pentru bani"],1],
+["Ce reprezintă Meta Gaming?",["Folosirea informațiilor OOC în avantaj IC","Uciderea fără motiv","Conducerea nerealistă"],0],
+["Ce reprezintă Power Gaming?",["Forțarea unor acțiuni sau rezultate RP nerealiste","Folosirea unui live","Părăsirea serverului"],0],
+["Care este scopul regulamentului RP?",["Să permită orice comportament","Să mențină un roleplay corect și echilibrat","Să permită răzbunarea"],1],
+["Este permis să revii imediat pentru a te răzbuna după eliminare?",["Da","Nu, poate fi RK","Doar dacă ai mașină"],1],
+["Este permis să folosești un alt cont pentru a evita banul?",["Da","Nu, este Ban Evading","Doar dacă schimbi numele"],1],
+["Ce este RDM?",["Eliminarea fără motiv RP valid","Conducerea nerealistă","Folosirea unui live"],0],
+["Ce este VDM?",["Folosirea vehiculului pentru a ataca intenționat un personaj","Folosirea informațiilor OOC","Insulte OOC"],0],
+["Ce este No-Fear?",["Ignorarea fricii în fața unui pericol credibil","Folosirea unui bug","Conducerea nerealistă"],0],
+["Ce este Combat Logging?",["Deconectarea pentru a evita o situație RP","Uciderea fără motiv","Folosirea unui live"],0],
+["Ce este Fail Driving?",["Condus nerealist","Folosirea unui bug","Insulte OOC"],0],
+["Ce este Bunny Hop?",["Sărituri repetate pentru deplasare nerealistă","Înot nerealist","Lovirea cu mașina"],0],
+["Ce este Olympic Swim?",["Înot nerealist","Conducere nerealistă","Sărituri repetate"],0],
+["Ce este Cop Baiting?",["Provocarea intenționată a poliției","Uciderea fără motiv","Folosirea unui bug"],0],
+["Ce este Stream Sniping?",["Folosirea unui live pentru avantaj în joc","Părăsirea serverului","Lovirea cu mașina"],0],
+["Ce este Car Ramming?",["Lovirea intenționată a altui vehicul","Uciderea fără motiv","Folosirea unui live"],0],
+["Ce este Safe Zone Abuse?",["Folosirea abuzivă a unei zone sigure","Folosirea informațiilor OOC","Înot nerealist"],0],
+["Ce este Post Hunt?",["Hărțuirea sau urmărirea nejustificată după o acțiune","Uciderea fără motiv","Folosirea unui bug"],0],
+["Ce este OOC Insults?",["Insulte în afara personajului","O arestare","O urmărire"],0],
+["Ce este RP Refusal?",["Refuzul nejustificat al unei scene RP","Uciderea fără motiv","Folosirea unui live"],0],
+["Ce este Ban Evading?",["Evitarea unei sancțiuni prin alt cont","Conducerea nerealistă","Înotul nerealist"],0],
+["Ce este Bug Abuse?",["Exploatarea unui bug pentru avantaj","Insultarea unui jucător","Părăsirea serverului"],0],
+["Ce este CK?",["Character Kill","Player Kill","Random Deathmatch"],0],
+["Ce este PK?",["Player Kill","Character Kill","Power Gaming"],0],
+["Ce este FRP?",["Fail Roleplay","Meta Gaming","VDM"],0],
+["Ce este Chicken Run?",["Mișcări nerealiste pentru evitarea atacurilor","Conducere nerealistă","Folosirea unui live"],0],
+["Ce trebuie să faci într-o scenă RP validă?",["Să participi și să respecți regulamentul","Să părăsești serverul","Să ignori ceilalți jucători"],0],
+["Este permis să provoci poliția fără motiv RP?",["Da","Nu, poate fi Cop Baiting","Doar dacă ai mașină"],1],
+["Este permis să lovești intenționat o mașină cu alta fără motiv RP?",["Da","Nu, poate fi Car Ramming","Doar noaptea"],1],
+["Este permis să folosești Safe Zone pentru a evita RP-ul?",["Da","Nu, poate fi Safe Zone Abuse","Doar dacă ești urmărit"],1],
+["Este permis să înoți nerealist pentru a scăpa de urmăritori?",["Da","Nu, poate fi Olympic Swim","Doar noaptea"],1],
+["Este permis să sari repetat pentru a evita să fii prins?",["Da","Nu, poate fi Bunny Hop","Doar dacă ești polițist"],1],
+["Este permis să ignori complet o amenințare credibilă (personaj obișnuit, nu SIAS)?",["Da","Nu, poate fi No-Fear","Doar dacă ai armă"],1],
+["Ce trebuie să respecți în orice scenă RP?",["Doar propriul interes","Regulamentul, realismul și dreptul celorlalți de a participa la scenă","Doar deciziile tale"],1]
+ ],
+  medium: [ 
+["Un jucător află prin Discord că un grup pregătește o acțiune într-o anumită locație. Personajul său nu a primit informația IC, dar merge acolo și intervine. Ce regulă încalcă?",["PG","MG","VDM"],1],
+["Un jucător (personaj obișnuit, nu SIAS) este amenințat într-o situație credibilă, dar continuă să se comporte ca și cum nu ar exista niciun pericol. Ce regulă se aplică?",["No-Fear","MG","RDM"],0],
+["Un jucător este eliminat într-o confruntare, revine și îl caută pe cel care l-a eliminat pentru a se răzbuna. Ce regulă se aplică?",["CK","RK","PG"],1],
+["În timpul unei urmăriri, un jucător părăsește serverul pentru a evita arestarea și continuarea scenei. Ce regulă încalcă?",["RDM","Combat Logging","Bunny Hop"],1],
+["Un jucător urmărește live-ul altuia și folosește informațiile despre poziția acestuia pentru a-l găsi în joc. Ce regulă este implicată?",["Stream Sniping","Fail Driving","No-Fear"],0],
+["Un jucător folosește un bug pentru a obține un avantaj, apoi spune că nu poate fi sancționat deoarece bugul există în joc. Care este răspunsul corect?",["Este permis dacă bugul există.","Poate fi Bug Abuse chiar dacă bugul este prezent în joc.","Este doar MG."],1],
+["Un jucător intră într-o zonă sigură exclusiv pentru a evita o urmărire RP aflată în desfășurare. Ce regulă poate încălca?",["Safe Zone Abuse","CK","PK"],0],
+["Un jucător lovește intenționat o mașină cu propriul vehicul pentru a o opri. Ce regulă este relevantă?",["Car Ramming","Olympic Swim","Stream Sniping"],0],
+["Un jucător folosește mașina pentru a lovi intenționat un personaj fără motiv RP. Ce regulă este relevantă?",["VDM","MG","CK"],0],
+["Un jucător provoacă poliția fără un motiv RP logic doar pentru a obține o urmărire. Ce regulă poate încălca?",["Cop Baiting","RDM","CK"],0],
+["Un jucător controlează prin /me rezultatul unei acțiuni asupra altui personaj și nu îi oferă posibilitatea de a reacționa. Ce regulă poate încălca?",["PG","Stream Sniping","Ban Evading"],0],
+["Un jucător se deplasează prin sărituri repetate pentru a evita să fie prins. Ce regulă este relevantă?",["Bunny Hop","Olympic Swim","Fail Driving"],0],
+["Un jucător înoată într-un mod nerealist pentru a scăpa de urmăritori. Ce regulă este relevantă?",["Olympic Swim","Bunny Hop","RDM"],0],
+["Un jucător conduce extrem de nerealist și ignoră în mod repetat condițiile drumului. Ce regulă este relevantă?",["Fail Driving","MG","CK"],0],
+["Un jucător refuză în mod repetat să continue o scenă RP validă. Ce regulă încalcă?",["RP Refusal","VDM","RK"],0],
+["Un jucător folosește un alt cont după ce a fost sancționat pentru a reveni pe server. Ce regulă încalcă?",["Ban Evading","RDM","VDM"],0],
+["Un jucător insultă alt participant în chat-ul OOC după o neînțelegere din joc. Ce regulă este relevantă?",["OOC Insults","CK","VDM"],0],
+["Un jucător urmărește în mod repetat o persoană după încheierea unei acțiuni, fără un motiv RP valid. Ce regulă poate fi relevantă?",["Post Hunt","MG","VDM"],0],
+["Un jucător folosește un skin non-uman, deși regulamentul serverului îl interzice. Ce concluzie este corectă?",["Este permis dacă nu oferă avantaje.","Încalcă regula serverului privind skin-urile.","Este permis în orice facțiune."],1],
+["Un jucător folosește vesta Crime Boss sau Undercover, deși regulamentul serverului interzice aceste articole. Ce concluzie este corectă?",["Este permisă dacă nu este văzută.","Încalcă regula specifică serverului.","Este permisă doar noaptea."],1],
+["Un jucător cumpără mâncare de la un automat, iar poliția încearcă să îl sancționeze doar pentru această activitate. Care este regula serverului?",["Automatele sunt ilegale.","Automatele sunt legale, iar poliția nu poate interveni doar pentru cumpărarea mâncării.","Automatele sunt legale doar pentru poliție."],1],
+["Un jucător este Sias și este atacat de un singur adversar. Ce se aplică în privința excepției speciale No-Fear?",["Excepția nu se aplică niciodată.","Excepția se poate aplica deoarece este atacat de mai puțin de doi jucători.","Excepția se aplică doar la trei atacatori."],1],
+["Un jucător este Sias și este atacat de exact doi adversari. Ce este corect?",["Este mai puțin de doi.","Excepția specială pentru mai puțin de doi atacatori nu se aplică.","Excepția se aplică automat."],1],
+["După un accident, jucătorul continuă imediat deplasarea și ignoră complet impactul. Ce este recomandat conform regulilor serverului?",["Să ignore accidentul.","Să rămână nemișcat aproximativ 3–4 secunde și să țină cont de situație.","Să părăsească serverul."],1],
+["Un jucător susține că trebuie să folosească /me după fiecare accident. Care este răspunsul corect?",["Da, este obligatoriu în toate situațiile.","Nu, /me nu este obligatoriu după fiecare accident.","Este obligatoriu doar pentru poliție."],1],
+["Un jucător folosește informații OOC pentru a localiza o persoană, apoi pretinde că a descoperit locația prin investigație IC. Ce regulă încalcă?",["MG","VDM","RK"],0],
+["Un jucător folosește un vehicul pentru a lovi repetat o altă mașină, fără justificare RP. Ce regulă este relevantă?",["Car Ramming","Olympic Swim","Stream Sniping"],0],
+["Un jucător își forțează personajul să realizeze acțiuni imposibile și decide unilateral ce se întâmplă cu personajul advers. Ce regulă este relevantă?",["PG","RDM","VDM"],0],
+["Un jucător atacă fără motiv RP și apoi susține că adversarul l-a provocat în chat-ul OOC. Ce regulă trebuie analizată?",["RDM","Bunny Hop","Olympic Swim"],0],
+["Un jucător părăsește serverul pentru a evita o arestare, apoi revine și continuă ca și cum nimic nu s-ar fi întâmplat. Ce regulă este relevantă?",["Combat Logging","Stream Sniping","PG"],0],
+["Un jucător află poziția unui adversar dintr-un live și folosește acea informație pentru a-l găsi. Ce regulă este relevantă?",["Stream Sniping","Fail Driving","No-Fear"],0],
+["Un jucător provoacă poliția fără motiv RP pentru a obține o urmărire. Ce regulă este relevantă?",["Cop Baiting","RK","PG"],0],
+["Un jucător își folosește informațiile OOC pentru a reacționa IC. Ce regulă este relevantă?",["MG","VDM","RDM"],0],
+["Un jucător folosește un program extern pentru avantaje nepermise. Ce regulă încalcă?",["Cheats/Hacks/Exploits","Post Hunt","Safe Zone Abuse"],0],
+["Un jucător intră într-o zonă sigură pentru a evita consecințele unei acțiuni RP. Ce regulă este relevantă?",["Safe Zone Abuse","CK","MG"],0],
+["Un jucător (personaj obișnuit, nu SIAS) ignoră frica în fața unei amenințări credibile. Ce regulă este relevantă?",["No-Fear","MG","VDM"],0],
+["Un jucător urmărește și hărțuiește alt personaj după încheierea unei acțiuni fără motiv valid. Ce regulă poate fi relevantă?",["Post Hunt","VDM","CK"],0],
+["Un jucător revine pentru a se răzbuna după ce a fost eliminat. Ce regulă este relevantă?",["RK","MG","PG"],0],
+["Un jucător folosește sărituri repetate pentru a evita o urmărire. Ce regulă este relevantă?",["Bunny Hop","Olympic Swim","RDM"],0],
+["Un jucător înoată nerealist pentru a evita o urmărire. Ce regulă este relevantă?",["Olympic Swim","Bunny Hop","Car Ramming"],0],
+["Un jucător conduce nerealist, ignorând complet condițiile drumului. Ce regulă este relevantă?",["Fail Driving","MG","Stream Sniping"],0],
+["Un jucător refuză o scenă RP validă fără motiv justificat. Ce regulă încalcă?",["RP Refusal","VDM","RK"],0],
+["Un jucător folosește un cont nou pentru a evita o sancțiune. Ce regulă încalcă?",["Ban Evading","No-Fear","PG"],0],
+["Un jucător insultă alt participant în chat-ul OOC. Ce regulă încalcă?",["OOC Insults","MG","RDM"],0],
+["Un jucător folosește /me pentru a impune o acțiune asupra altui personaj fără să îi permită reacția. Ce regulă poate încălca?",["PG","Stream Sniping","Ban Evading"],0],
+["Un jucător lovește intenționat un personaj cu mașina. Ce regulă este relevantă?",["VDM","MG","CK"],0],
+["Un jucător lovește intenționat o mașină cu altă mașină. Ce regulă este relevantă?",["Car Ramming","RDM","No-Fear"],0],
+["Un jucător folosește un bug pentru a obține bani. Ce regulă încalcă?",["Bug Abuse","Bunny Hop","Post Hunt"],0],
+["Un jucător folosește informații dintr-un live și din Discord pentru a găsi un adversar. Ce încălcări pot fi implicate?",["MG și Stream Sniping","VDM și RDM","CK și PK"],0],
+["Care este cea mai importantă regulă generală pentru un roleplay corect?",["Să câștigi orice scenă.","Să respecți realismul, interacțiunile și regulamentul serverului.","Să eviți toate interacțiunile."],1],
+["Un jucător intră într-o zonă sigură în timpul unei urmăriri, apoi se deconectează pentru a evita continuarea scenei. Ce reguli sunt implicate?",["Safe Zone Abuse și Combat Logging","MG și RDM","VDM și RK"],0],
+["Un jucător folosește informații OOC pentru a găsi un personaj și îl atacă fără motiv RP valid. Ce reguli sunt implicate?",["MG și RDM","CK și PK","Bunny Hop și Olympic Swim"],0],
+["Un jucător folosește mașina pentru a lovi intenționat un personaj, apoi continuă să îl urmărească fără motiv RP după terminarea scenei. Ce reguli pot fi implicate?",["VDM și Post Hunt","MG și CK","Bunny Hop și Olympic Swim"],0],
+["Un jucător provoacă poliția fără motiv RP și apoi lovește intenționat mașina poliției. Ce reguli pot fi implicate?",["Cop Baiting și Car Ramming","MG și CK","RK și PK"],0],
+["Un jucător refuză o scenă RP validă și apoi părăsește serverul pentru a evita continuarea acesteia. Ce reguli pot fi implicate?",["RP Refusal și Combat Logging","MG și VDM","RK și CK"],0],
+["Un jucător folosește un skin non-uman și o vestă interzisă. Ce concluzie este corectă?",["Încalcă două reguli specifice serverului","Nu încalcă nimic dacă nu atacă","Este doar MG"],0],
+["Un jucător cumpără mâncare de la un automat legal. Poliția îl sancționează exclusiv pentru această cumpărătură. Ce este corect?",["Poliția poate sancționa orice cumpărătură.","Automatele sunt legale, iar poliția nu poate interveni doar pentru cumpărarea mâncării.","Automatele sunt ilegale."],1],
+["Un jucător este Sias și este atacat de un singur adversar. Ce afirmație este corectă?",["Excepția se poate aplica deoarece atacatorii sunt mai puțini de doi.","Excepția nu se aplică niciodată.","Excepția se aplică doar dacă sunt doi atacatori."],0],
+["Un jucător ignoră accidentul și continuă să conducă nerealist. Ce afirmație este corectă?",["/me este obligatoriu în toate situațiile.","/me nu este obligatoriu după fiecare accident, dar trebuie respectat realismul RP.","Accidentul poate fi ignorat dacă mașina funcționează."],1],
+["Un jucător folosește un live pentru a găsi un adversar, apoi îl elimină fără motiv RP valid. Ce reguli pot fi implicate?",["Stream Sniping și RDM","CK și PK","Bunny Hop și Olympic Swim"],0],
+["Un jucător folosește un program extern și exploatează un bug pentru a obține avantaje. Ce reguli sunt implicate?",["Cheats/Hacks/Exploits și Bug Abuse","RDM și VDM","CK și PK"],0],
+["Un jucător (personaj obișnuit, nu SIAS) ignoră o amenințare credibilă și forțează un rezultat imposibil asupra adversarului. Ce reguli pot fi implicate?",["No-Fear și PG","MG și RDM","VDM și CK"],0],
+["Un jucător intră cu alt cont pentru a evita banul și apoi folosește informații dintr-un live pentru a găsi un adversar. Ce reguli sunt implicate?",["Ban Evading și Stream Sniping","RDM și VDM","CK și PK"],0],
+["Un jucător intră într-o zonă sigură pentru a evita o acțiune RP și apoi folosește un bug pentru a obține un avantaj. Ce reguli sunt implicate?",["Safe Zone Abuse și Bug Abuse","MG și CK","RDM și VDM"],0],
+["Un jucător folosește informații de pe Discord și live pentru a găsi un adversar. Ce reguli pot fi implicate?",["MG și Stream Sniping","VDM și CK","RDM și PK"],0],
+["Un jucător folosește sărituri repetate, apoi înoată nerealist pentru a scăpa de urmăritori. Ce reguli pot fi implicate?",["Bunny Hop și Olympic Swim","MG și RDM","VDM și CK"],0],
+["Un jucător refuză o scenă RP și își insultă adversarul în chat-ul OOC. Ce reguli sunt implicate?",["RP Refusal și OOC Insults","VDM și Car Ramming","MG și RK"],0],
+["Un jucător folosește informații OOC pentru a găsi un adversar și îl atacă intenționat cu mașina fără motiv RP. Ce reguli pot fi implicate?",["MG și VDM","CK și PK","Bunny Hop și Olympic Swim"],0],
+["Un jucător conduce nerealist și lovește intenționat alte vehicule pentru a le opri. Ce reguli pot fi implicate?",["Fail Driving și Car Ramming","MG și RK","CK și PK"],0],
+["Un jucător folosește informații dintr-un live, intră într-o zonă sigură când situația devine nefavorabilă și apoi părăsește serverul. Ce reguli sunt implicate?",["Stream Sniping, Safe Zone Abuse și Combat Logging","RDM, VDM și CK","Bunny Hop, Olympic Swim și Fail Driving"],0]
+ ],
+  hard: [ 
+["Un jucător urmărește un live și află că un adversar se află într-o clădire. În același timp, primește de la un prieten pe Discord informații despre faptul că adversarul pregătește o acțiune ilegală. Personajul său nu a aflat nimic IC, dar merge direct la clădire și intervine. Care sunt cele două încălcări cele mai potrivite?",["RDM și VDM.","Stream Sniping și MG.","PG și CK.","RK și PK.","Bunny Hop și Olympic Swim.","Car Ramming și Fail Driving."],1],
+["Un jucător este urmărit de poliție după o acțiune RP. În timpul urmăririi, intră într-o zonă sigură pentru a evita continuarea interacțiunii. Când poliția încearcă să continue scena, jucătorul părăsește serverul. Care sunt cele două încălcări principale?",["Safe Zone Abuse și Combat Logging.","MG și RDM.","VDM și RK.","PG și CK.","Bunny Hop și Olympic Swim.","OOC Insults și Post Hunt."],0],
+["În timpul unei scene, un jucător folosește /me pentru a impune un rezultat asupra adversarului. Acesta pretinde că adversarul nu mai poate reacționa și că toate acțiunile sale au fost deja acceptate. Care este analiza cea mai potrivită?",["Utilizarea comenzii este automat interzisă în toate situațiile.","Poate fi PG, deoarece jucătorul impune unilateral rezultatul și nu permite reacția celuilalt.","Este automat MG deoarece a folosit text.","Este automat VDM deoarece a existat o acțiune.","Este permis dacă textul este lung.","Este automat Ban Evading."],1],
+["Un jucător este Sias și este atacat de exact doi adversari. El susține că excepția specială No-Fear se aplică deoarece doi adversari reprezintă un număr mic. Ce afirmație este corectă?",["Excepția se aplică oricând sunt maximum doi adversari.","Excepția se aplică doar dacă este atacat de mai puțin de doi jucători, deci nu se aplică la exact doi.","Excepția se aplică doar la trei adversari.","Excepția este valabilă pentru orice jucător.","Excepția se aplică doar în Safe Zone.","Excepția nu are legătură cu numărul atacatorilor."],1],
+["După un accident, un jucător continuă imediat deplasarea și ignoră complet impactul. Un alt jucător îi spune că este obligatoriu să folosească /me după fiecare accident. Care afirmație este corectă?",["/me este obligatoriu după orice accident, fără excepție.","Nu este obligatoriu /me după fiecare accident, dar este recomandat să rămână nemișcat 3–4 secunde și să respecte situația RP.","Accidentul poate fi ignorat dacă mașina încă funcționează.","Este obligatoriu să părăsească serverul.","Trebuie să intre în Safe Zone.","Trebuie să înceapă o altă acțiune."],1],
+["Un jucător provoacă intenționat poliția fără motiv RP, apoi folosește mașina pentru a lovi repetat vehiculul poliției, încercând să îl oprească. Ce două reguli pot fi relevante?",["Cop Baiting și Car Ramming.","MG și CK.","RK și PK.","Bunny Hop și Olympic Swim.","No-Fear și Stream Sniping.","OOC Insults și Ban Evading."],0],
+["Un jucător urmărește o persoană după încheierea unei acțiuni RP, fără motiv justificat, și continuă să o hărțuiască. Ce regulă este cea mai relevantă?",["Post Hunt.","MG.","VDM.","CK.","Bunny Hop.","Fail Driving."],0],
+["Un jucător este eliminat, apoi revine pentru a se răzbuna folosind informațiile despre identitatea adversarului din scena anterioară. Ce regulă este cea mai relevantă?",["RK.","Stream Sniping.","Car Ramming.","Safe Zone Abuse.","Bug Abuse.","Ban Evading."],0],
+["Un jucător conduce extrem de nerealist, ignoră accidentele și folosește intenționat mașina pentru a lovi vehiculele altor participanți. Ce combinație poate descrie comportamentul?",["Fail Driving și Car Ramming.","MG și CK.","RK și PK.","Stream Sniping și No-Fear.","Bunny Hop și Olympic Swim.","OOC Insults și Ban Evading."],0],
+["Un jucător află prin Discord unde se află un adversar, apoi urmărește și live-ul acestuia pentru a confirma locația. După aceea, merge direct acolo cu personajul său. Ce reguli pot fi implicate?",["MG și Stream Sniping.","VDM și CK.","RDM și PK.","PG și Bunny Hop.","Fail Driving și Olympic Swim.","No-Fear și Car Ramming."],0],
+["Un jucător folosește un program extern pentru a obține un avantaj, iar apoi încearcă să exploateze un bug pentru a obține și mai multe beneficii. Ce încălcări sunt cele mai potrivite?",["Cheats/Hacks/Exploits și Bug Abuse.","RDM și VDM.","CK și PK.","Bunny Hop și Olympic Swim.","Post Hunt și Cop Baiting.","MG și RK."],0],
+["Un jucător (personaj obișnuit, nu SIAS) este amenințat într-o situație RP credibilă, dar ignoră complet pericolul. În același timp, folosește /me pentru a forța un rezultat imposibil asupra adversarului. Ce două reguli pot fi relevante?",["No-Fear și PG.","MG și RDM.","VDM și CK.","Ban Evading și Stream Sniping.","Bunny Hop și Olympic Swim.","Car Ramming și Post Hunt."],0],
+["Un jucător primește ban și intră cu alt cont pentru a reveni. După ce revine, folosește informații dintr-un live pentru a găsi un adversar. Ce reguli sunt implicate?",["Ban Evading și Stream Sniping.","RDM și VDM.","CK și PK.","Bunny Hop și Olympic Swim.","PG și Fail Driving.","No-Fear și Car Ramming."],0],
+["Un jucător folosește o zonă sigură pentru a scăpa de o urmărire RP. După ce scapă, se întoarce și îl atacă pe cel care îl urmărea fără motiv RP valid. Ce două încălcări pot fi relevante?",["Safe Zone Abuse și RDM.","MG și CK.","Bunny Hop și Olympic Swim.","Stream Sniping și Ban Evading.","Fail Driving și No-Fear.","OOC Insults și PK."],0],
+["Un jucător atacă un personaj cu mașina fără justificare RP, apoi îl urmărește în continuare după încheierea scenei, doar pentru a-l hărțui. Ce două reguli pot fi relevante?",["VDM și Post Hunt.","MG și CK.","Bunny Hop și Olympic Swim.","Ban Evading și Stream Sniping.","PG și RK.","No-Fear și Fail Driving."],0],
+["Un jucător folosește informații OOC pentru a găsi un adversar. Când ajunge la locație, îl atacă fără niciun motiv RP valid. Ce două încălcări pot fi relevante?",["MG și RDM.","VDM și CK.","Bunny Hop și Olympic Swim.","Ban Evading și Car Ramming.","No-Fear și Fail Driving.","Post Hunt și PK."],0],
+["Un jucător conduce nerealist în timpul unei urmăriri și, pentru a opri un alt vehicul, îl lovește intenționat în repetate rânduri. Ce două reguli pot fi relevante?",["Fail Driving și Car Ramming.","MG și RK.","CK și PK.","Stream Sniping și Ban Evading.","No-Fear și Bunny Hop.","RDM și OOC Insults."],0],
+["Un jucător refuză o scenă RP validă, apoi părăsește serverul pentru a evita continuarea acesteia. Ce două reguli pot fi relevante?",["RP Refusal și Combat Logging.","MG și VDM.","RK și CK.","Bunny Hop și Olympic Swim.","Car Ramming și Post Hunt.","No-Fear și Stream Sniping."],0],
+["Un jucător este eliminat într-o scenă, revine și folosește informații OOC pentru a-l găsi pe adversar, apoi se răzbună. Ce două reguli pot fi relevante?",["RK și MG.","VDM și Car Ramming.","CK și PK.","Bunny Hop și Olympic Swim.","Fail Driving și No-Fear.","Safe Zone Abuse și Ban Evading."],0],
+["Un jucător intră într-o zonă sigură pentru a evita o acțiune RP, apoi folosește un bug pentru a obține un avantaj suplimentar. Ce două reguli sunt relevante?",["Safe Zone Abuse și Bug Abuse.","MG și CK.","RDM și VDM.","Bunny Hop și Olympic Swim.","RK și PK.","Post Hunt și Cop Baiting."],0],
+["Un jucător folosește informații dintr-un live pentru a afla locația unui adversar, apoi îl provoacă pe polițist fără motiv RP pentru a crea o urmărire. Ce două reguli pot fi relevante?",["Stream Sniping și Cop Baiting.","CK și PK.","MG și VDM.","Bunny Hop și Olympic Swim.","RDM și RK.","PG și Ban Evading."],0],
+["Un jucător folosește sărituri repetate pentru a evita să fie prins, apoi înoată nerealist pentru a scăpa de urmăritori. Ce două reguli pot fi relevante?",["Bunny Hop și Olympic Swim.","MG și RDM.","VDM și CK.","Ban Evading și Stream Sniping.","Car Ramming și Fail Driving.","No-Fear și Post Hunt."],0],
+["Un jucător folosește un skin non-uman interzis și poartă o vestă Crime Boss interzisă. Care este interpretarea corectă?",["Încalcă două reguli specifice serverului: skin-urile non-umane și vestele interzise.","Nu încalcă nicio regulă dacă nu atacă.","Este doar MG.","Este doar VDM.","Este doar RK.","Este permis dacă se află în Safe Zone."],0],
+["Un jucător cumpără mâncare de la un automat legal, iar poliția încearcă să îl sancționeze exclusiv pentru această cumpărătură. Jucătorul susține că poliția nu are voie să intervină pentru această activitate. Care este răspunsul corect?",["Jucătorul are dreptate conform regulii serverului: automatele sunt legale, iar poliția nu poate interveni doar pentru cumpărarea mâncării.","Poliția poate sancționa orice cumpărătură.","Automatele sunt ilegale.","Activitatea reprezintă automat MG.","Activitatea reprezintă automat VDM.","Activitatea reprezintă automat RDM."],0],
+["Un jucător este Sias și este atacat de un singur adversar. El invocă excepția specială No-Fear. Ce afirmație este corectă?",["Excepția se poate aplica deoarece atacatorii sunt mai puțini de doi.","Excepția nu se aplică niciodată.","Excepția se aplică doar dacă sunt doi atacatori.","Excepția se aplică tuturor jucătorilor.","Excepția se aplică doar în Safe Zone.","Excepția se aplică doar dacă jucătorul are mașină."],0],
+["Un jucător provoacă un accident, ignoră impactul și continuă să conducă nerealist. Un alt jucător afirmă că singura încălcare posibilă este faptul că nu a folosit /me. Care este analiza corectă?",["/me nu este obligatoriu în fiecare situație; comportamentul poate ridica probleme de Fail Driving și de respectare a realismului RP.","/me este obligatoriu în toate situațiile.","Nu există nicio problemă dacă mașina funcționează.","Este automat MG.","Este automat Ban Evading.","Este automat Stream Sniping."],0],
+["Un jucător folosește informații de pe Discord pentru a găsi un adversar, apoi îl atacă cu mașina fără motiv RP valid. Ce combinație este cea mai potrivită?",["MG și VDM.","CK și PK.","Bunny Hop și Olympic Swim.","No-Fear și Ban Evading.","Post Hunt și OOC Insults.","Fail Driving și Combat Logging."],0],
+["Un jucător refuză să continue o scenă RP validă, apoi își insultă adversarul în chat-ul OOC și îl amenință că va continua conflictul în afara jocului. Ce două reguli din scenariul descris sunt cele mai clare?",["RP Refusal și OOC Insults.","VDM și Car Ramming.","MG și RK.","Bunny Hop și Olympic Swim.","CK și PK.","Stream Sniping și Ban Evading."],0],
+["Un jucător urmărește live-ul unui adversar, află locația acestuia, apoi folosește informația pentru a ajunge direct la el și a-l elimina fără motiv RP valid. Ce combinație descrie cel mai bine situația?",["Stream Sniping și RDM.","CK și PK.","Bunny Hop și Olympic Swim.","Fail Driving și Car Ramming.","No-Fear și Ban Evading.","Safe Zone Abuse și Post Hunt."],0],
+["Un jucător este implicat într-o scenă complexă. Folosește informații de pe Discord pentru a afla locația unui adversar, urmărește și live-ul acestuia pentru confirmare, intră într-o zonă sigură când situația devine nefavorabilă și apoi părăsește serverul pentru a evita continuarea scenei. Care este combinația completă de încălcări?",["MG, Stream Sniping, Safe Zone Abuse și Combat Logging.","RDM, VDM, CK și PK.","Bunny Hop, Olympic Swim, Fail Driving și Car Ramming.","No-Fear, RK, PG și OOC Insults.","Cop Baiting, Post Hunt, CK și PK.","FRP, VDM, RDM și Ban Evading."],0]
+ ]
+};
+
+/* =========================================================
+   UTILITARE
+   ========================================================= */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const norm = s => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const pad2 = n => String(n).padStart(2, "0");
+function lsGet(k, def) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? def : v; } catch (e) { return def; } }
+function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+/* nume server, titlu, link Discord */
+document.title = SERVER_NAME + " – Regulament";
+$$("[data-server]").forEach(el => el.textContent = SERVER_NAME);
+$$("[data-server-short]").forEach(el => el.textContent = SERVER_NAME.split(" ")[0]);
+$$("[data-server-split]").forEach(el => el.innerHTML = SERVER_NAME.split(" ").map(w => "<span>" + esc(w) + "</span>").join(" "));
+$("#discordBtn").href = DISCORD_URL;
+
+/* =========================================================
+   LOGO (logo.gif -> logo.png -> nume), cu respectarea mișcării reduse
+   ========================================================= */
+function setupLogo(box) {
+  const img = $("img", box);
+  const reduce = reduceMotion.matches;
+  const order = reduce ? ["./logo.png", "./logo.gif"] : ["./logo.gif", "./logo.png"];
+  let i = 0;
+  box.classList.add("no-img");
+  const fail = () => { img.hidden = true; box.classList.add("no-img"); };
+  const next = () => {
+    if (i >= order.length) return fail();
+    const src = order[i++];
+    img.onerror = next;
+    img.onload = () => {
+      if (reduce && src.endsWith(".gif")) {
+        try {
+          const c = document.createElement("canvas");
+          c.width = img.naturalWidth; c.height = img.naturalHeight;
+          c.getContext("2d").drawImage(img, 0, 0);
+          const url = c.toDataURL("image/png");
+          img.onload = null; img.onerror = fail; img.src = url;
+        } catch (e) { return fail(); }
+      }
+      img.hidden = false; box.classList.remove("no-img");
+    };
+    img.src = src;
+  };
+  next();
+}
+$$("[data-logo]").forEach(setupLogo);
+
+/* =========================================================
+   FUNDAL: brazi + ninsoare + pauză când fila e ascunsă
+   ========================================================= */
+(function () {
+  const pat = $("#firPat");
+  const trees = [[30, 150, 70], [110, 205, 92], [205, 120, 56], [262, 178, 78], [338, 138, 60]];
+  const H = 220, ns = "http://www.w3.org/2000/svg";
+  trees.forEach(([x, h, w]) => {
+    const g = document.createElementNS(ns, "g");
+    g.setAttribute("fill", "#0b2a26");
+    const tiers = [[.0, .55, .45], [.2, .28, .72], [.48, .08, 1]];
+    let d = "";
+    tiers.forEach(([t, b, hw]) => {
+      const topY = H - h * (1 - t), baseY = H - h * b, half = w * hw / 2 + 6;
+      d += `M${x} ${topY}L${x + half} ${baseY}L${x - half} ${baseY}Z`;
+    });
+    const p = document.createElementNS(ns, "path"); p.setAttribute("d", d);
+    const r = document.createElementNS(ns, "rect");
+    r.setAttribute("x", x - 5); r.setAttribute("y", H - h * .1); r.setAttribute("width", 10); r.setAttribute("height", h * .1);
+    g.append(p, r); pat.appendChild(g);
+  });
+  document.addEventListener("visibilitychange", () => document.body.classList.toggle("is-hidden", document.hidden));
+})();
+
+(function snow() {
+  const c = $("#snow"), ctx = c.getContext("2d");
+  let w = 0, h = 0, flakes = [], raf = 0;
+  const mk = init => ({ x: Math.random() * w, y: init ? Math.random() * h : -6, r: Math.random() * 1.7 + .7, v: Math.random() * .5 + .35, d: Math.random() * 6.28, s: Math.random() * .6 + .2 });
+  function size() {
+    w = c.width = innerWidth; h = c.height = innerHeight;
+    const n = innerWidth < 700 ? 25 : 60;
+    while (flakes.length < n) flakes.push(mk(true));
+    flakes.length = n;
+  }
+  function frame() {
+    raf = requestAnimationFrame(frame);
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = "rgba(255,255,255,.85)";
+    ctx.beginPath();
+    for (const f of flakes) {
+      f.y += f.v; f.d += .012; f.x += Math.sin(f.d) * f.s * .6;
+      if (f.y > h + 6) { f.y = -6; f.x = Math.random() * w; }
+      ctx.moveTo(f.x + f.r, f.y); ctx.arc(f.x, f.y, f.r, 0, 6.2832);
+    }
+    ctx.fill();
+  }
+  function sync() {
+    const run = !document.hidden && !reduceMotion.matches;
+    if (run && !raf) raf = requestAnimationFrame(frame);
+    if (!run && raf) { cancelAnimationFrame(raf); raf = 0; ctx.clearRect(0, 0, w, h); }
+  }
+  size(); sync();
+  addEventListener("resize", size);
+  document.addEventListener("visibilitychange", sync);
+  reduceMotion.addEventListener && reduceMotion.addEventListener("change", sync);
+})();
+
+/* =========================================================
+   DISCORD: număr aproximativ de membri (endpoint oficial al invitației)
+   ========================================================= */
+(function members() {
+  const el = $("#membersTxt");
+  const fmt = new Intl.NumberFormat("ro-RO");
+  let timer = 0, last = 0;
+  async function load() {
+    clearTimeout(timer);
+    if (document.hidden) return;
+    const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 8000);
+    try {
+      const r = await fetch("https://discord.com/api/v10/invites/" + DISCORD_CODE + "?with_counts=true", { signal: ctl.signal, cache: "no-store" });
+      if (!r.ok) throw new Error("http " + r.status);
+      const j = await r.json();
+      const n = j && j.approximate_member_count;
+      if (typeof n !== "number") throw new Error("fără contor");
+      el.textContent = "≈ " + fmt.format(n) + " membri";
+    } catch (e) {
+      el.textContent = "Membri indisponibili";
+    } finally {
+      clearTimeout(to); last = Date.now();
+      if (!document.hidden) timer = setTimeout(load, 60000);
+    }
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) clearTimeout(timer);
+    else if (Date.now() - last > 60000) load(); else { clearTimeout(timer); timer = setTimeout(load, Math.max(1000, 60000 - (Date.now() - last))); }
+  });
+  load();
+})();
+
+/* =========================================================
+   REGULI: categorii, căutare, deschidere
+   ========================================================= */
+(function rules() {
+  let active = CATEGORII[0].id, query = "";
+  const open = new Set();
+  const list = $("#rules"), cats = $("#cats"), nameEl = $("#catName"), countEl = $("#catCount"), qEl = $("#q");
+  const byCat = id => REGULI.filter(r => r.cat === id);
+  const plural = n => n === 1 ? "1 regulă" : n + " reguli";
+
+  function renderCats() {
+    cats.innerHTML = CATEGORII.map((c, i) => `<li><button type="button" class="cat-btn" data-cat="${c.id}" aria-current="${c.id === active}"><span class="n">${pad2(i + 1)}</span><span class="l">${esc(c.nume)}</span><span class="c">${byCat(c.id).length}</span></button></li>`).join("");
+  }
+  function ruleHTML(r, n) {
+    const hl = !!r.evidentiat, isOpen = open.has(r.id);
+    return `<li class="rule${hl ? " rule-hl" : ""}${isOpen ? " open" : ""}" id="r-${r.id}">
+      ${hl ? '<span class="ribbon">IMPORTANT</span>' : ""}
+      <span class="rule-num">${pad2(n)}</span>
+      <div>
+        <h3><button type="button" class="rule-toggle" id="b-${r.id}" aria-expanded="${isOpen}" aria-controls="p-${r.id}">
+          ${hl ? '<svg class="vest" aria-hidden="true"><use href="#s-vest"/></svg>' : ""}
+          <span class="rule-title">${esc(r.titlu)}</span>${r.abr ? `<span class="badge">${esc(r.abr)}</span>` : ""}
+          <span class="tog" aria-hidden="true"></span></button></h3>
+        <div class="rule-panel" id="p-${r.id}" role="region" aria-labelledby="b-${r.id}"><div class="rule-panel-in"><p>${esc(r.text)}</p></div></div>
+      </div></li>`;
+  }
+  function render() {
+    const cat = CATEGORII.find(c => c.id === active);
+    const all = byCat(active);
+    const q = norm(query.trim());
+    const items = all.map((r, i) => ({ r, n: i + 1 })).filter(({ r }) => !q || norm(r.titlu + " " + r.abr + " " + r.text).includes(q));
+    nameEl.textContent = cat.nume;
+    countEl.innerHTML = q ? `<b>${items.length}</b> din ${plural(all.length)}` : `<b>${all.length}</b> ${all.length === 1 ? "regulă" : "reguli"}`;
+    $$(".cat-btn", cats).forEach(b => b.setAttribute("aria-current", b.dataset.cat === active));
+    if (!items.length) {
+      const other = CATEGORII.filter(c => c.id !== active).map(c => ({ c, n: byCat(c.id).filter(r => norm(r.titlu + " " + r.abr + " " + r.text).includes(q)).length })).filter(o => o.n);
+      list.innerHTML = `<li class="empty"><b>Nicio regulă găsită</b>Nimic nu corespunde căutării „${esc(query.trim())}” în această categorie.` +
+        (other.length ? `<br>Rezultate în alte categorii: ` + other.map(o => `<button type="button" data-jump="${o.c.id}">${esc(o.c.nume)} (${o.n})</button>`).join(" · ") : "") + `</li>`;
+      return;
+    }
+    list.innerHTML = items.map(({ r, n }) => ruleHTML(r, n)).join("");
+  }
+  cats.addEventListener("click", e => {
+    const b = e.target.closest("[data-cat]"); if (!b) return;
+    active = b.dataset.cat; render();
+  });
+  list.addEventListener("click", e => {
+    const j = e.target.closest("[data-jump]");
+    if (j) { active = j.dataset.jump; render(); return; }
+    const t = e.target.closest(".rule-toggle"); if (!t) return;
+    const li = t.closest(".rule"), id = li.id.slice(2);
+    const now = !li.classList.contains("open");
+    li.classList.toggle("open", now); t.setAttribute("aria-expanded", now);
+    now ? open.add(id) : open.delete(id);
+  });
+  qEl.addEventListener("input", () => { query = qEl.value; render(); });
+  qEl.addEventListener("keydown", e => { if (e.key === "Escape" && qEl.value) { qEl.value = ""; query = ""; render(); } });
+  renderCats(); render();
+})();
+
+/* =========================================================
+   RADIO YOUTUBE
+   ========================================================= */
+(function radio() {
+  const LS = "ehmr_radio_v1";
+  const R = $("#radio"), handle = $("#radioHandle"), tog = $("#radioToggle");
+  const titleEl = $("#radioTitle"), msgEl = $("#rMsg"), linkEl = $("#rLink"), volEl = $("#rVol");
+  let st = lsGet(LS, {});
+  const playable = PLAYLIST.map((t, i) => t[2] ? i : -1).filter(i => i >= 0);
+  let cur = playable.length ? playable[0] : 0;
+  let yt = null, ytReady = false, apiLoading = false, wantPlay = false, playing = false, errCount = 0;
+  const MAX_ERR = 3;
+  const small = () => innerWidth < 700;
+
+  /* --- poziționare --- */
+  function clamp(x, y) {
+    const w = R.offsetWidth, h = R.offsetHeight, m = 4;
+    return { x: Math.min(Math.max(m, x), Math.max(m, innerWidth - w - m)), y: Math.min(Math.max(m, y), Math.max(m, innerHeight - h - m)) };
+  }
+  function place(x, y) { const p = clamp(x, y); R.style.left = p.x + "px"; R.style.top = p.y + "px"; }
+  function defaultPos() { return { x: innerWidth - R.offsetWidth - 14, y: small() ? innerHeight - R.offsetHeight - 14 : 84 }; }
+  function reposition() {
+    if (st.moved && typeof st.x === "number") place(st.x, st.y);
+    else { const d = defaultPos(); place(d.x, d.y); }
+  }
+  function setCollapsed(c, persist) {
+    R.classList.toggle("collapsed", c);
+    tog.setAttribute("aria-expanded", String(!c));
+    tog.setAttribute("aria-label", c ? "Extinde radioul" : "Strânge radioul");
+    $("#tgIco").setAttribute("d", c ? "M6 9l6 6 6-6" : "M6 15l6-6 6 6");
+    if (c && playing && yt && ytReady) { yt.pauseVideo(); msg("Radioul este strâns, deci redarea a fost pusă pe pauză. YouTube cere ca playerul să fie vizibil."); }
+    if (persist) { st.collapsed = c; lsSet(LS, st); }
+    reposition();
+  }
+  if (typeof st.collapsed === "boolean") R.classList.toggle("collapsed", st.collapsed);
+  else R.classList.toggle("collapsed", small());
+  setCollapsed(R.classList.contains("collapsed"), false);
+  R.classList.add("ready");
+  tog.addEventListener("click", () => setCollapsed(!R.classList.contains("collapsed"), true));
+
+  let drag = null;
+  handle.addEventListener("pointerdown", e => {
+    if (e.target.closest("button,input,a")) return;
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    const r = R.getBoundingClientRect();
+    drag = { id: e.pointerId, dx: e.clientX - r.left, dy: e.clientY - r.top };
+    try { handle.setPointerCapture(e.pointerId); } catch (_) {}
+    R.classList.add("dragging");
+  });
+  handle.addEventListener("pointermove", e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    place(e.clientX - drag.dx, e.clientY - drag.dy);
+  });
+  function endDrag() {
+    if (!drag) return;
+    drag = null; R.classList.remove("dragging");
+    const r = R.getBoundingClientRect();
+    st.x = r.left; st.y = r.top; st.moved = true; lsSet(LS, st);
+  }
+  ["pointerup", "pointercancel", "lostpointercapture"].forEach(ev => handle.addEventListener(ev, endDrag));
+  handle.addEventListener("keydown", e => {
+    const k = { ArrowLeft: [-16, 0], ArrowRight: [16, 0], ArrowUp: [0, -16], ArrowDown: [0, 16] }[e.key];
+    if (!k) return;
+    e.preventDefault();
+    const r = R.getBoundingClientRect(); place(r.left + k[0], r.top + k[1]);
+    const r2 = R.getBoundingClientRect(); st.x = r2.left; st.y = r2.top; st.moved = true; lsSet(LS, st);
+  });
+  addEventListener("resize", reposition);
+  addEventListener("orientationchange", () => setTimeout(reposition, 250));
+
+  /* --- piese --- */
+  function msg(t) { msgEl.textContent = t || ""; }
+  function ytSearchUrl(t) { return "https://www.youtube.com/results?search_query=" + encodeURIComponent(t[0] + " " + t[1]); }
+  function showTrack() {
+    const t = PLAYLIST[cur];
+    titleEl.textContent = t[0] + " – " + t[1];
+    titleEl.title = (cur + 1) + ". " + t[0] + " – " + t[1];
+    linkEl.href = t[2] ? "https://www.youtube.com/watch?v=" + t[2] : ytSearchUrl(t);
+    linkEl.textContent = t[2] ? "Deschide în YouTube" : "Caută în YouTube";
+  }
+  function step(from, dir) {
+    if (!playable.length) return -1;
+    for (let k = 1; k <= PLAYLIST.length; k++) {
+      const i = (from + dir * k + PLAYLIST.length * 2) % PLAYLIST.length;
+      if (PLAYLIST[i][2]) return i;
+    }
+    return -1;
+  }
+  function setPlaying(p) { playing = p; R.classList.toggle("is-playing", p); }
+  function goTo(i, play) {
+    cur = i; showTrack();
+    if (yt && ytReady) {
+      const id = PLAYLIST[cur][2];
+      if (play) yt.loadVideoById(id); else yt.cueVideoById(id);
+    }
+  }
+  function go(dir, play) {
+    const n = step(cur, dir);
+    if (n < 0) { msg("Nicio piesă nu are încă ID YouTube configurat în PLAYLIST."); return; }
+    goTo(n, play);
+  }
+
+  /* --- YouTube IFrame API (încărcat doar la nevoie) --- */
+  function loadApi(cb) {
+    if (window.YT && YT.Player) return cb();
+    window.onYouTubeIframeAPIReady = cb;
+    if (apiLoading) return;
+    apiLoading = true;
+    const s = document.createElement("script");
+    s.src = "https://www.youtube.com/iframe_api";
+    s.onerror = () => { apiLoading = false; msg("Playerul YouTube nu a putut fi încărcat. Verifică conexiunea sau deschide piesa în YouTube."); };
+    document.head.appendChild(s);
+  }
+  function createPlayer() {
+    const vars = { playsinline: 1, rel: 0 };
+    if (/^https?:$/.test(location.protocol)) vars.origin = location.origin;
+    $("#ytPoster").hidden = true;
+    yt = new YT.Player("ytMount", {
+      width: 216, height: 216, videoId: PLAYLIST[cur][2], playerVars: vars,
+      events: {
+        onReady() { ytReady = true; yt.setVolume(+volEl.value); if (wantPlay) { wantPlay = false; yt.playVideo(); } },
+        onStateChange(e) {
+          if (e.data === 1) { setPlaying(true); errCount = 0; msg(""); }
+          else if (e.data === 2) setPlaying(false);
+          else if (e.data === 0) { setPlaying(false); go(1, true); }
+        },
+        onError() {
+          errCount++; setPlaying(false);
+          if (errCount >= MAX_ERR) { msg("Redarea încorporată nu funcționează pentru piesele încercate. Folosește „Deschide în YouTube”."); return; }
+          msg("Piesa nu poate fi redată încorporat. Se trece la următoarea…");
+          setTimeout(() => go(1, true), 1200);
+        }
+      }
+    });
+  }
+  function togglePlay() {
+    if (R.classList.contains("collapsed")) setCollapsed(false, true);
+    if (!playable.length) { msg("Nu există încă ID-uri YouTube în PLAYLIST. Completează-le în cod."); return; }
+    if (!PLAYLIST[cur][2]) { cur = step(cur, 1); showTrack(); }
+    if (!yt) { wantPlay = true; msg("Se încarcă playerul…"); loadApi(createPlayer); return; }
+    if (!ytReady) { wantPlay = true; return; }
+    if (playing) yt.pauseVideo(); else { errCount = 0; yt.playVideo(); }
+  }
+  $("#rPlay").addEventListener("click", togglePlay);
+  $("#rPrev").addEventListener("click", () => { errCount = 0; go(-1, playing); });
+  $("#rNext").addEventListener("click", () => { errCount = 0; go(1, playing); });
+  volEl.value = typeof st.vol === "number" ? st.vol : 70;
+  volEl.addEventListener("input", () => { st.vol = +volEl.value; lsSet(LS, st); if (yt && ytReady) yt.setVolume(+volEl.value); });
+  $("#heroRadio").addEventListener("click", () => { if (!playing) togglePlay(); else setCollapsed(false, true); });
+  showTrack();
+  if (!playable.length) msg("Playlistul așteaptă ID-urile videoclipurilor YouTube.");
+  reposition();
+})();
+
+/* =========================================================
+   TESTEAZĂ-TE DIN REGULAMENT
+   ========================================================= */
+(function test() {
+  const K_STATE = "ehmr_test_state_v1", K_BEST = "ehmr_test_best_v1", K_LAST = "ehmr_test_last_v1";
+  const LVL = { easy: "Easy", medium: "Medium", hard: "Hard" };
+  const N = 15, CALC_MS = 5000, COOL_MS = 60000;
+  const dlg = $("#testDlg"), body = $("#testBody");
+  let T = lsGet(K_STATE, null);
+  const save = () => lsSet(K_STATE, T);
+  const corrOf = q => Array.isArray(q[2]) ? q[2] : [q[2]];
+  const fmtPct = x => x.toFixed(1).replace(".", ",") + "%";
+  const mmss = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return pad2(Math.floor(s / 60)) + ":" + pad2(s % 60); };
+  const letter = i => "ABCDEF"[i];
+
+  function start(level, minutes) {
+    const pool = BANK[level];
+    const prev = new Set((lsGet(K_LAST, {})[level]) || []);
+    const all = pool.map((_, i) => i);
+    let chosen = shuffle(all.filter(i => !prev.has(i))).slice(0, N);
+    if (chosen.length < N) chosen = chosen.concat(shuffle(all.filter(i => !chosen.includes(i))).slice(0, N - chosen.length));
+    shuffle(chosen);
+    const now = Date.now();
+    T = { phase: "run", level, minutes, startedAt: now, endsAt: now + minutes * 60000, cur: 0, answers: {},
+      items: chosen.map(q => ({ q, order: shuffle(pool[q][1].map((_, i) => i)) })) };
+    save();
+  }
+  function finish(auto) {
+    if (!T || T.phase !== "run") return;
+    const pool = BANK[T.level];
+    let ok = 0;
+    T.items.forEach((it, i) => {
+      const c = corrOf(pool[it.q]).slice().sort().join(","), a = (T.answers[i] || []).slice().sort().join(",");
+      if (a && a === c) ok++;
+    });
+    T.correct = ok;
+    T.score = Math.round(ok / N * 1000) / 10;
+    T.finishedAt = auto ? Math.min(Date.now(), T.endsAt) : Date.now();
+    T.phase = "done";
+    const best = lsGet(K_BEST, {});
+    if (typeof best[T.level] !== "number" || T.score > best[T.level]) best[T.level] = T.score;
+    lsSet(K_BEST, best);
+    const last = lsGet(K_LAST, {}); last[T.level] = T.items.map(i => i.q); lsSet(K_LAST, last);
+    save();
+  }
+
+  /* --- ecrane --- */
+  function selectHTML() {
+    const best = lsGet(K_BEST, {});
+    return `<fieldset class="lvls"><legend>Nivel</legend>
+      ${Object.keys(LVL).map((k, i) => `<label class="lvl"><input type="radio" name="lvl" value="${k}" ${i === 0 ? "checked" : ""}><span><b>${LVL[k]}</b><small>${N} întrebări din ${BANK[k].length}</small></span></label>`).join("")}
+    </fieldset>
+    <fieldset class="dur"><legend>Durata testului (minute)</legend>
+      <div class="dur-row"><input id="durR" type="range" min="1" max="30" step="1" value="10" aria-label="Durata în minute">
+      <input id="durN" type="number" min="1" max="30" step="1" value="10" aria-label="Durata în minute, număr"> <span>minute</span></div>
+    </fieldset>
+    <button class="btn btn-primary" type="button" data-act="start">Începe testul</button>
+    <p class="t-small">Aceste teste nu sunt verificate de administratori. Sunt pentru tine, ca să îți testezi cunoștințele generale.</p>
+    <p class="t-small">Testele sunt neoficiale; analiza staff-ului prevalează. Starea testului, scorul și perioada de așteptare de 1 minut se salvează doar în acest browser; pe alt dispozitiv sau după ștergerea datelor, limita poate fi resetată.</p>
+    <div class="best-row">${Object.keys(LVL).map(k => `<span>Cel mai bun ${LVL[k]}: <b>${typeof best[k] === "number" ? fmtPct(best[k]) : "—"}</b></span>`).join("")}</div>`;
+  }
+  function quizHTML() {
+    const pool = BANK[T.level], it = T.items[T.cur], q = pool[it.q], multi = corrOf(q).length > 1;
+    const sel = T.answers[T.cur] || [];
+    const unanswered = T.items.filter((_, i) => !(T.answers[i] && T.answers[i].length)).length;
+    return `<div class="t-head"><span>Întrebarea ${T.cur + 1} din ${N} · ${LVL[T.level]}</span><span class="timer" id="tTimer" role="timer">${mmss(T.endsAt - Date.now())}</span></div>
+    <div class="bar" role="progressbar" aria-valuemin="1" aria-valuemax="${N}" aria-valuenow="${T.cur + 1}"><i style="width:${(T.cur + 1) / N * 100}%"></i></div>
+    <fieldset class="q"><legend>${esc(q[0])}</legend>
+      ${multi ? '<p class="t-small">Poți alege mai multe variante.</p>' : ""}
+      ${it.order.map((o, p) => `<label class="opt"><input type="${multi ? "checkbox" : "radio"}" name="opt" value="${o}" ${sel.includes(o) ? "checked" : ""}><span class="k">${letter(p)}</span><span>${esc(q[1][o])}</span></label>`).join("")}
+    </fieldset>
+    <div class="t-nav">
+      <button class="btn btn-line" type="button" data-act="prev" ${T.cur === 0 ? "disabled" : ""}>Înapoi</button>
+      ${T.cur === N - 1 ? `<button class="btn btn-primary" type="button" data-act="finish">Termină</button>` : `<button class="btn btn-line" type="button" data-act="next">Înainte</button>`}
+    </div>
+    ${T.cur === N - 1 && unanswered ? `<p class="t-small">Ai ${unanswered} ${unanswered === 1 ? "întrebare" : "întrebări"} fără răspuns; vor fi considerate greșite.</p>` : ""}
+    <div class="dots" role="group" aria-label="Navigare între întrebări">${T.items.map((_, i) => { const a = T.answers[i] && T.answers[i].length; return `<button type="button" class="dot ${i === T.cur ? "cur" : a ? "ans" : ""}" data-act="goto" data-i="${i}" aria-label="Întrebarea ${i + 1}${a ? ", cu răspuns" : ""}" ${i === T.cur ? 'aria-current="true"' : ""}>${i + 1}</button>`; }).join("")}</div>`;
+  }
+  function calcHTML() { return `<div class="calc" role="status"><div class="spin" aria-hidden="true"></div><p>Se calculează scorul...</p></div>`; }
+  function resultHTML() {
+    const pool = BANK[T.level], best = lsGet(K_BEST, {});
+    const left = T.finishedAt + COOL_MS - Date.now();
+    const rev = T.items.map((it, i) => {
+      const q = pool[it.q], a = T.answers[i] || [], c = corrOf(q);
+      const good = a.length && a.slice().sort().join() === c.slice().sort().join();
+      return `<div class="rv"><p><b>${i + 1}. ${esc(q[0])}</b></p>
+        <p>Răspunsul tău: ${a.length ? esc(a.map(x => q[1][x]).join(" / ")) : "fără răspuns"}</p>
+        ${good ? "" : `<p>Răspuns corect: ${esc(c.map(x => q[1][x]).join(" / "))}</p>`}
+        <p class="st ${good ? "ok" : "bad"}">${good ? "Corect" : "Greșit"}</p></div>`;
+    }).join("");
+    return `<div class="res"><p class="t-small">Nivel ${LVL[T.level]}</p><div class="pct">${fmtPct(T.score)}</div>
+      <p class="sub">${T.correct} din ${N} răspunsuri corecte</p>
+      <div class="best-row" style="justify-content:center">${Object.keys(LVL).map(k => `<span>Cel mai bun ${LVL[k]}: <b>${typeof best[k] === "number" ? fmtPct(best[k]) : "—"}</b></span>`).join("")}</div>
+      <p class="cool" id="cool">${left > 0 ? "Un test nou poate fi început peste <b id=\"coolT\">" + mmss(left) + "</b>." : "Poți începe un test nou."}</p>
+      <button class="btn btn-primary" type="button" id="again" data-act="again" ${left > 0 ? "disabled" : ""}>Test nou</button>
+      <p class="t-small">Test neoficial; analiza staff-ului prevalează. Scorul și limita se salvează doar în acest browser.</p></div>
+      <details class="rev"><summary>Vezi răspunsurile</summary>${rev}</details>`;
+  }
+  function render() {
+    if (!T) { body.innerHTML = selectHTML(); return; }
+    if (T.phase === "run") { body.innerHTML = quizHTML(); return; }
+    body.innerHTML = Date.now() < T.finishedAt + CALC_MS ? calcHTML() : resultHTML();
+    if (T.phase === "done" && Date.now() < T.finishedAt + CALC_MS) body.dataset.calc = "1"; else delete body.dataset.calc;
+  }
+
+  /* --- evenimente --- */
+  body.addEventListener("click", e => {
+    const b = e.target.closest("[data-act]"); if (!b || b.disabled) return;
+    const a = b.dataset.act;
+    if (a === "start") {
+      const lvl = $("input[name=lvl]:checked", body).value;
+      let m = parseInt($("#durN", body).value, 10); if (!(m >= 1)) m = 1; if (m > 30) m = 30;
+      start(lvl, m); render();
+    } else if (a === "prev") { T.cur = Math.max(0, T.cur - 1); save(); render(); }
+    else if (a === "next") { T.cur = Math.min(N - 1, T.cur + 1); save(); render(); }
+    else if (a === "goto") { T.cur = +b.dataset.i; save(); render(); }
+    else if (a === "finish") { finish(false); render(); }
+    else if (a === "again") {
+      if (T && T.phase === "done" && Date.now() >= T.finishedAt + COOL_MS) { T = null; lsSet(K_STATE, null); render(); }
+    }
+  });
+  body.addEventListener("change", e => {
+    if (e.target.name === "opt" && T && T.phase === "run") {
+      T.answers[T.cur] = $$("input[name=opt]:checked", body).map(i => +i.value);
+      save();
+      const dot = $$(".dot", body)[T.cur];
+      if (dot) dot.setAttribute("aria-label", "Întrebarea " + (T.cur + 1) + (T.answers[T.cur].length ? ", cu răspuns" : ""));
+    }
+  });
+  body.addEventListener("input", e => {
+    if (e.target.id === "durR") $("#durN", body).value = e.target.value;
+    if (e.target.id === "durN") {
+      let v = parseInt(e.target.value, 10);
+      if (v >= 1 && v <= 30) $("#durR", body).value = v;
+    }
+  });
+
+  function openTest() {
+    if (T && T.phase === "run" && Date.now() >= T.endsAt) finish(true);
+    render();
+    if (!dlg.open) dlg.showModal();
+  }
+  $$("[data-open-test]").forEach(b => b.addEventListener("click", openTest));
+  $("#testClose").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("close", () => { document.documentElement.style.overflow = ""; });
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  new MutationObserver(() => { document.documentElement.style.overflow = dlg.open ? "hidden" : ""; }).observe(dlg, { attributes: true, attributeFilter: ["open"] });
+
+  /* --- ceas (bazat pe timestamp-uri reale) --- */
+  function tick() {
+    if (!T) return;
+    const now = Date.now();
+    if (T.phase === "run") {
+      if (now >= T.endsAt) { finish(true); if (dlg.open) render(); return; }
+      const el = $("#tTimer", body);
+      if (el) { el.textContent = mmss(T.endsAt - now); el.classList.toggle("low", T.endsAt - now < 60000); }
+    } else if (T.phase === "done" && dlg.open) {
+      if (body.dataset.calc === "1" && now >= T.finishedAt + CALC_MS) { render(); return; }
+      const left = T.finishedAt + COOL_MS - now, ct = $("#coolT", body), ag = $("#again", body);
+      if (ct && left > 0) ct.textContent = mmss(left);
+      if (ag && left <= 0 && ag.disabled) { ag.disabled = false; const c = $("#cool", body); if (c) c.textContent = "Poți începe un test nou."; }
+    }
+  }
+  setInterval(tick, 500);
+  document.addEventListener("visibilitychange", tick);
+  tick();
+})();
+</script>
+</body>
+</html>
